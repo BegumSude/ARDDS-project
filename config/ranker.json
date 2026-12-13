@@ -1,0 +1,6 @@
+{
+  "use_frequency": false,
+  "freq_floor": 0.1,
+  "absent_penalty": 0.0,
+  "normalize": "none"
+}

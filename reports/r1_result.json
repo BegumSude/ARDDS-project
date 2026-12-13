@@ -1,0 +1,536 @@
+{
+  "generated_at": "2026-12-12T09:02:36.947777+00:00",
+  "config_sha256": "360d2c8544f769f4d58caf24b61370367fe3858a3d4624beeb5d9e3fc1aed246",
+  "data_versions": {
+    "genes_to_disease.txt": {
+      "release": "v2026-09-01",
+      "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+      "version_line": null
+    },
+    "hp.obo": {
+      "release": "v2026-09-01",
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "version_line": "data-version: hp/releases/2026-09-01"
+    },
+    "phenotype.hpoa": {
+      "release": "v2026-09-01",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "version_line": "#version: 2026-09-02"
+    }
+  },
+  "n_phrases": 100,
+  "exact_copy_count": 0,
+  "exact_copies": [],
+  "invalid_gold_count": 0,
+  "top1_hits": 38,
+  "top3_hits": 58,
+  "near_hits": 17,
+  "top1_acc": 0.38,
+  "top3_acc": 0.58,
+  "top3_or_near_acc": 0.75,
+  "r1_target": 0.85,
+  "r1_pass": false,
+  "missed_count": 25,
+  "missed": [
+    {
+      "row": 1,
+      "phrase": "recurrent seizures in childhood",
+      "gold_hpo": "HP:0001250",
+      "gold_name": "Seizure",
+      "top3": [
+        {
+          "id": "HP:0033349",
+          "name": "Seizure cluster"
+        },
+        {
+          "id": "HP:0002373",
+          "name": "Febrile seizure (within the age range of 3 months to 6 years)"
+        },
+        {
+          "id": "HP:0005437",
+          "name": "Recurrent infections in infancy and early childhood"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "phrase": "prolonged convulsive status",
+      "gold_hpo": "HP:0002133",
+      "gold_name": "Status epilepticus",
+      "top3": [
+        {
+          "id": "HP:0032660",
+          "name": "Convulsive status epilepticus"
+        },
+        {
+          "id": "HP:0032661",
+          "name": "Generalized convulsive status epilepticus"
+        },
+        {
+          "id": "HP:0032659",
+          "name": "Non-convulsive status epilepticus with coma"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "phrase": "severe neonatal floppiness",
+      "gold_hpo": "HP:0001319",
+      "gold_name": "Neonatal hypotonia",
+      "top3": [
+        {
+          "id": "HP:0012828",
+          "name": "Severe"
+        },
+        {
+          "id": "HP:0032807",
+          "name": "Neonatal seizure"
+        },
+        {
+          "id": "HP:0000695",
+          "name": "Natal tooth"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "phrase": "mild cognitive impairment",
+      "gold_hpo": "HP:0001256",
+      "gold_name": "Mild intellectual disability",
+      "top3": [
+        {
+          "id": "HP:0100543",
+          "name": "Cognitive impairment"
+        },
+        {
+          "id": "HP:0012712",
+          "name": "Mild hearing impairment"
+        },
+        {
+          "id": "HP:0008598",
+          "name": "Mild conductive hearing impairment"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "phrase": "poor coordination and truncal imbalance",
+      "gold_hpo": "HP:0001251",
+      "gold_name": "Ataxia",
+      "top3": [
+        {
+          "id": "HP:0002311",
+          "name": "Incoordination"
+        },
+        {
+          "id": "HP:0007057",
+          "name": "Poor hand-eye coordination"
+        },
+        {
+          "id": "HP:0007015",
+          "name": "Poor gross motor coordination"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "phrase": "involuntary sustained muscle twisting",
+      "gold_hpo": "HP:0001332",
+      "gold_name": "Dystonia",
+      "top3": [
+        {
+          "id": "HP:0004305",
+          "name": "Involuntary movements"
+        },
+        {
+          "id": "HP:0100660",
+          "name": "Dyskinesia"
+        },
+        {
+          "id": "HP:0011468",
+          "name": "Facial tics"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "phrase": "rhythmic hand shaking",
+      "gold_hpo": "HP:0001337",
+      "gold_name": "Tremor",
+      "top3": [
+        {
+          "id": "HP:0200085",
+          "name": "Limb tremor"
+        },
+        {
+          "id": "HP:0011448",
+          "name": "Ankle clonus"
+        },
+        {
+          "id": "HP:5200056",
+          "name": "Limited head nodding or shaking"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "phrase": "exaggerated knee and ankle reflexes",
+      "gold_hpo": "HP:0001347",
+      "gold_name": "Hyperreflexia",
+      "top3": [
+        {
+          "id": "HP:0003438",
+          "name": "Absent Achilles reflex"
+        },
+        {
+          "id": "HP:0200101",
+          "name": "Decreased/absent ankle reflexes"
+        },
+        {
+          "id": "HP:0033206",
+          "name": "Hyperactive Achilles reflex"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "phrase": "absent knee and ankle reflexes",
+      "gold_hpo": "HP:0001284",
+      "gold_name": "Areflexia",
+      "top3": [
+        {
+          "id": "HP:0003438",
+          "name": "Absent Achilles reflex"
+        },
+        {
+          "id": "HP:0200101",
+          "name": "Decreased/absent ankle reflexes"
+        },
+        {
+          "id": "HP:0006844",
+          "name": "Absent patellar reflexes"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "phrase": "progressive muscle weakness in legs",
+      "gold_hpo": "HP:0007340",
+      "gold_name": "Lower limb muscle weakness",
+      "top3": [
+        {
+          "id": "HP:0003323",
+          "name": "Progressive muscle weakness"
+        },
+        {
+          "id": "HP:0009063",
+          "name": "Progressive distal muscle weakness"
+        },
+        {
+          "id": "HP:0009073",
+          "name": "Progressive proximal muscle weakness"
+        }
+      ]
+    },
+    {
+      "row": 27,
+      "phrase": "weakness of facial muscles on both sides",
+      "gold_hpo": "HP:0001349",
+      "gold_name": "Facial diplegia",
+      "top3": [
+        {
+          "id": "HP:0030319",
+          "name": "Weakness of facial musculature"
+        },
+        {
+          "id": "HP:0430025",
+          "name": "Bilateral facial palsy"
+        },
+        {
+          "id": "HP:0012799",
+          "name": "Unilateral facial palsy"
+        }
+      ]
+    },
+    {
+      "row": 34,
+      "phrase": "fluid accumulation in brain ventricles",
+      "gold_hpo": "HP:0000238",
+      "gold_name": "Hydrocephalus",
+      "top3": [
+        {
+          "id": "HP:0012675",
+          "name": "Iron accumulation in brain"
+        },
+        {
+          "id": "HP:0012676",
+          "name": "Copper accumulation in brain"
+        },
+        {
+          "id": "HP:0001360",
+          "name": "Holoprosencephaly"
+        }
+      ]
+    },
+    {
+      "row": 37,
+      "phrase": "progressive cerebellar volume loss",
+      "gold_hpo": "HP:0001272",
+      "gold_name": "Cerebellar atrophy",
+      "top3": [
+        {
+          "id": "HP:0002073",
+          "name": "Progressive cerebellar ataxia"
+        },
+        {
+          "id": "HP:0000529",
+          "name": "Progressive visual loss"
+        },
+        {
+          "id": "HP:0001730",
+          "name": "Progressive hearing impairment"
+        }
+      ]
+    },
+    {
+      "row": 38,
+      "phrase": "diffuse cerebral white matter delay",
+      "gold_hpo": "HP:0002188",
+      "gold_name": "Delayed CNS myelination",
+      "top3": [
+        {
+          "id": "HP:0007341",
+          "name": "Diffuse swelling of cerebral white matter"
+        },
+        {
+          "id": "HP:0007162",
+          "name": "Diffuse demyelination of the cerebral white matter"
+        },
+        {
+          "id": "HP:0007204",
+          "name": "Diffuse white matter abnormalities"
+        }
+      ]
+    },
+    {
+      "row": 39,
+      "phrase": "smooth cerebral cortex on MRI",
+      "gold_hpo": "HP:0001339",
+      "gold_name": "Lissencephaly",
+      "top3": [
+        {
+          "id": "HP:0002538",
+          "name": "Abnormal cerebral cortex morphology"
+        },
+        {
+          "id": "HP:0002472",
+          "name": "Small cerebral cortex"
+        },
+        {
+          "id": "HP:0002120",
+          "name": "Cerebral cortical atrophy"
+        }
+      ]
+    },
+    {
+      "row": 40,
+      "phrase": "excessive small cortical folds",
+      "gold_hpo": "HP:0002126",
+      "gold_name": "Polymicrogyria",
+      "top3": [
+        {
+          "id": "HP:0004336",
+          "name": "Myelin outfoldings"
+        },
+        {
+          "id": "HP:0004734",
+          "name": "Renal cortical microcysts"
+        },
+        {
+          "id": "HP:0000286",
+          "name": "Epicanthus"
+        }
+      ]
+    },
+    {
+      "row": 41,
+      "phrase": "diffuse brain volume loss",
+      "gold_hpo": "HP:0002059",
+      "gold_name": "Cerebral atrophy",
+      "top3": [
+        {
+          "id": "HP:0002283",
+          "name": "Global brain atrophy"
+        },
+        {
+          "id": "HP:0002529",
+          "name": "Neuronal loss in central nervous system"
+        },
+        {
+          "id": "HP:0020034",
+          "name": "Diffuse"
+        }
+      ]
+    },
+    {
+      "row": 44,
+      "phrase": "frequent aggressive behavioral outbursts",
+      "gold_hpo": "HP:0000718",
+      "gold_name": "Aggressive behavior",
+      "top3": [
+        {
+          "id": "HP:0031473",
+          "name": "Anger"
+        },
+        {
+          "id": "HP:0040282",
+          "name": "Frequent"
+        },
+        {
+          "id": "HP:0000708",
+          "name": "Atypical behavior"
+        }
+      ]
+    },
+    {
+      "row": 50,
+      "phrase": "progressive optic nerve pallor",
+      "gold_hpo": "HP:0000648",
+      "gold_name": "Optic atrophy",
+      "top3": [
+        {
+          "id": "HP:0000543",
+          "name": "Optic disc pallor"
+        },
+        {
+          "id": "HP:0000587",
+          "name": "Abnormal optic nerve morphology"
+        },
+        {
+          "id": "HP:0012521",
+          "name": "Optic nerve aplasia"
+        }
+      ]
+    },
+    {
+      "row": 54,
+      "phrase": "impaired vertical eye movements",
+      "gold_hpo": "HP:0000511",
+      "gold_name": "Vertical supranuclear gaze palsy",
+      "top3": [
+        {
+          "id": "HP:0000496",
+          "name": "Abnormality of eye movement"
+        },
+        {
+          "id": "HP:0000514",
+          "name": "Slow saccadic eye movements"
+        },
+        {
+          "id": "HP:0000641",
+          "name": "Dysmetric saccades"
+        }
+      ]
+    },
+    {
+      "row": 84,
+      "phrase": "fused adjacent fingers",
+      "gold_hpo": "HP:0006101",
+      "gold_name": "Finger syndactyly",
+      "top3": [
+        {
+          "id": "HP:0009700",
+          "name": "Finger symphalangism"
+        },
+        {
+          "id": "HP:0009445",
+          "name": "Third finger symphalangism"
+        },
+        {
+          "id": "HP:0004218",
+          "name": "Fifth finger symphalangism"
+        }
+      ]
+    },
+    {
+      "row": 85,
+      "phrase": "sunken inward chest wall",
+      "gold_hpo": "HP:0000767",
+      "gold_name": "Pectus excavatum",
+      "top3": [
+        {
+          "id": "HP:0000765",
+          "name": "Abnormal thorax morphology"
+        },
+        {
+          "id": "HP:0000490",
+          "name": "Deeply set eye"
+        },
+        {
+          "id": "HP:6000084",
+          "name": "Sunken fontanelle"
+        }
+      ]
+    },
+    {
+      "row": 87,
+      "phrase": "hole between heart ventricles",
+      "gold_hpo": "HP:0001629",
+      "gold_name": "Ventricular septal defect",
+      "top3": [
+        {
+          "id": "HP:0006695",
+          "name": "Atrioventricular canal defect"
+        },
+        {
+          "id": "HP:0004383",
+          "name": "Hypoplastic left ventricle"
+        },
+        {
+          "id": "HP:0004762",
+          "name": "Hypoplasia of right ventricle"
+        }
+      ]
+    },
+    {
+      "row": 95,
+      "phrase": "red itchy eczematous rash",
+      "gold_hpo": "HP:0000964",
+      "gold_name": "Eczematoid dermatitis",
+      "top3": [
+        {
+          "id": "HP:0000988",
+          "name": "Skin rash"
+        },
+        {
+          "id": "HP:0000989",
+          "name": "Pruritus"
+        },
+        {
+          "id": "HP:0033841",
+          "name": "Ocular pruritus"
+        }
+      ]
+    },
+    {
+      "row": 97,
+      "phrase": "elevated blood lactic acid",
+      "gold_hpo": "HP:0002151",
+      "gold_name": "Increased circulating lactate concentration",
+      "top3": [
+        {
+          "id": "HP:0002490",
+          "name": "Increased CSF lactate"
+        },
+        {
+          "id": "HP:0500159",
+          "name": "Elevated circulating aspartic acid concentration"
+        },
+        {
+          "id": "HP:0002149",
+          "name": "Hyperuricemia"
+        }
+      ]
+    }
+  ]
+}

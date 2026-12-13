@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-12T01:05:19.032853+00:00",
+  "config_sha256": "360d2c8544f769f4d58caf24b61370367fe3858a3d4624beeb5d9e3fc1aed246",
+  "data_versions": {
+    "genes_to_disease.txt": {
+      "release": "v2026-09-01",
+      "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+      "version_line": null
+    },
+    "hp.obo": {
+      "release": "v2026-09-01",
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "version_line": "data-version: hp/releases/2026-09-01"
+    },
+    "phenotype.hpoa": {
+      "release": "v2026-09-01",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "version_line": "#version: 2026-09-02"
+    }
+  },
+  "n_profiles": 20,
+  "total_candidates": 100,
+  "passed_candidates": 100,
+  "pass_rate": 1.0
+}

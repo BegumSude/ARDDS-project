@@ -1,0 +1,29 @@
+{
+  "files": {
+    "genes_to_disease.txt": {
+      "downloaded_at": "2026-12-12T00:57:14.426054+00:00",
+      "file": "genes_to_disease.txt",
+      "release": "v2026-09-01",
+      "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_disease.txt",
+      "version_line": null
+    },
+    "hp.obo": {
+      "downloaded_at": "2026-12-12T00:57:08.485906+00:00",
+      "file": "hp.obo",
+      "release": "v2026-09-01",
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "version_line": "data-version: hp/releases/2026-09-01"
+    },
+    "phenotype.hpoa": {
+      "downloaded_at": "2026-12-12T00:57:13.463125+00:00",
+      "file": "phenotype.hpoa",
+      "release": "v2026-09-01",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/phenotype.hpoa",
+      "version_line": "#version: 2026-09-02"
+    }
+  },
+  "release": "v2026-09-01"
+}

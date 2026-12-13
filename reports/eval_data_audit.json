@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-12T01:08:32.048867+00:00",
+  "config_sha256": "360d2c8544f769f4d58caf24b61370367fe3858a3d4624beeb5d9e3fc1aed246",
+  "data_versions": {
+    "genes_to_disease.txt": {
+      "release": "v2026-09-01",
+      "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+      "version_line": null
+    },
+    "hp.obo": {
+      "release": "v2026-09-01",
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "version_line": "data-version: hp/releases/2026-09-01"
+    },
+    "phenotype.hpoa": {
+      "release": "v2026-09-01",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "version_line": "#version: 2026-09-02"
+    }
+  },
+  "total_json_files": 10377,
+  "evaluable_cases": 10345,
+  "excluded_total": 32,
+  "excluded_reasons": {
+    "disease_not_in_hpoa": 29,
+    "no_observed_phenotypes": 3
+  },
+  "overlapping": 7719,
+  "disjoint": 2626,
+  "neuro_disjoint": 955,
+  "split_summary": {
+    "seed": 42,
+    "test_frac": 0.3,
+    "n_dev_cases": 7509,
+    "n_test_cases": 2836,
+    "n_dev_pmids": 1210,
+    "n_test_pmids": 519
+  },
+  "group_leak_split": {
+    "HP:0000707 (Abnormality of the nervous system)": {
+      "disjoint_dev": 854,
+      "disjoint_test": 101,
+      "overlapping_dev": 2074,
+      "overlapping_test": 963,
+      "total": 3992
+    },
+    "HP:0000152 (Abnormality of head or neck)": {
+      "disjoint_dev": 807,
+      "disjoint_test": 128,
+      "overlapping_dev": 552,
+      "overlapping_test": 326,
+      "total": 1813
+    },
+    "HP:0033127 (Abnormality of the musculoskeletal system)": {
+      "disjoint_dev": 242,
+      "disjoint_test": 93,
+      "overlapping_dev": 826,
+      "overlapping_test": 335,
+      "total": 1496
+    },
+    "HP:0000119 (Abnormality of the genitourinary system)": {
+      "disjoint_dev": 10,
+      "overlapping_dev": 325,
+      "overlapping_test": 158,
+      "total": 493
+    },
+    "HP:0000478 (Abnormality of the eye)": {
+      "disjoint_dev": 47,
+      "disjoint_test": 3,
+      "overlapping_dev": 349,
+      "overlapping_test": 65,
+      "total": 464
+    },
+    "HP:0001626 (Abnormality of the cardiovascular system)": {
+      "disjoint_dev": 83,
+      "disjoint_test": 8,
+      "overlapping_dev": 271,
+      "overlapping_test": 72,
+      "total": 434
+    },
+    "HP:0002664 (Neoplasm)": {
+      "overlapping_dev": 250,
+      "overlapping_test": 173,
+      "total": 423
+    },
+    "HP:0002715 (Abnormality of the immune system)": {
+      "disjoint_dev": 67,
+      "disjoint_test": 10,
+      "overlapping_dev": 253,
+      "overlapping_test": 84,
+      "total": 414
+    },
+    "HP:0001939 (Abnormality of metabolism/homeostasis)": {
+      "disjoint_dev": 95,
+      "disjoint_test": 21,
+      "overlapping_dev": 96,
+      "overlapping_test": 139,
+      "total": 351
+    },
+    "HP:0001574 (Abnormality of the integument)": {
+      "disjoint_dev": 5,
+      "overlapping_dev": 101,
+      "overlapping_test": 40,
+      "total": 146
+    },
+    "HP:0001871 (Abnormality of blood and blood-forming tissues)": {
+      "disjoint_dev": 10,
+      "disjoint_test": 2,
+      "overlapping_dev": 89,
+      "overlapping_test": 17,
+      "total": 118
+    },
+    "HP:0002086 (Abnormality of the respiratory system)": {
+      "disjoint_test": 35,
+      "overlapping_dev": 22,
+      "overlapping_test": 11,
+      "total": 68
+    },
+    "HP:0025031 (Abnormality of the digestive system)": {
+      "disjoint_test": 3,
+      "overlapping_dev": 30,
+      "overlapping_test": 12,
+      "total": 45
+    },
+    "HP:0000818 (Abnormality of the endocrine system)": {
+      "disjoint_dev": 1,
+      "overlapping_dev": 20,
+      "overlapping_test": 19,
+      "total": 40
+    },
+    "HP:0000598 (Abnormality of the ear)": {
+      "disjoint_test": 1,
+      "overlapping_dev": 21,
+      "overlapping_test": 13,
+      "total": 35
+    },
+    "HP:0001197 (Abnormality of prenatal development or birth)": {
+      "overlapping_dev": 9,
+      "overlapping_test": 4,
+      "total": 13
+    }
+  }
+}

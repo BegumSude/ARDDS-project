@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-12T09:48:13.379945+00:00",
+  "config_sha256": "360d2c8544f769f4d58caf24b61370367fe3858a3d4624beeb5d9e3fc1aed246",
+  "data_versions": {
+    "files": {
+      "genes_to_disease.txt": {
+        "downloaded_at": "2026-12-12T00:57:14.426054+00:00",
+        "file": "genes_to_disease.txt",
+        "release": "v2026-09-01",
+        "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_disease.txt",
+        "version_line": null
+      },
+      "hp.obo": {
+        "downloaded_at": "2026-12-12T00:57:08.485906+00:00",
+        "file": "hp.obo",
+        "release": "v2026-09-01",
+        "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+        "version_line": "data-version: hp/releases/2026-09-01"
+      },
+      "phenotype.hpoa": {
+        "downloaded_at": "2026-12-12T00:57:13.463125+00:00",
+        "file": "phenotype.hpoa",
+        "release": "v2026-09-01",
+        "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/phenotype.hpoa",
+        "version_line": "#version: 2026-09-02"
+      }
+    },
+    "release": "v2026-09-01"
+  },
+  "structure": {
+    "dev_neuro_disjoint": {
+      "n_cases": 854,
+      "n_pmids": 94,
+      "n_diseases": 53,
+      "largest_pmids": [
+        [
+          "PMID:35190816",
+          462
+        ],
+        [
+          "PMID:37761890",
+          60
+        ],
+        [
+          "PMID:37962958",
+          45
+        ],
+        [
+          "PMID:36303223",
+          34
+        ],
+        [
+          "PMID:36182950",
+          28
+        ]
+      ],
+      "share_top5_pmids": 0.7365
+    },
+    "test_neuro_disjoint": {
+      "n_cases": 101,
+      "n_pmids": 39,
+      "n_diseases": 24,
+      "largest_pmids": [
+        [
+          "PMID:39117932",
+          12
+        ],
+        [
+          "PMID:29122497",
+          10
+        ],
+        [
+          "PMID:28202457",
+          9
+        ],
+        [
+          "PMID:30451291",
+          7
+        ],
+        [
+          "PMID:35600075",
+          6
+        ]
+      ],
+      "share_top5_pmids": 0.4356
+    }
+  },
+  "c2_top5_neuro_disjoint": {
+    "test_locked": {
+      "n": 101,
+      "top5": 0.2871287128712871,
+      "ci95_wilson": [
+        0.20797641855470364,
+        0.3818804903086015
+      ]
+    },
+    "test_locked_c1": {
+      "n": 101,
+      "top5": 0.15841584158415842,
+      "ci95_wilson": [
+        0.09992756899137684,
+        0.2419358429055546
+      ]
+    },
+    "dev": {
+      "n": 854,
+      "top5": 0.14754098360655737,
+      "ci95_wilson": [
+        0.12533470545548434,
+        0.17290392149594405
+      ],
+      "ci95_pmid_cluster_bootstrap": [
+        0.08809648662821185,
+        0.3691275167785235
+      ]
+    },
+    "full_corpus": {
+      "n": 955,
+      "top5": 0.16230366492146597,
+      "ci95_wilson": [
+        0.14027841973104113,
+        0.18703477259451443
+      ]
+    }
+  },
+  "tie_effect_dev": {
+    "top5_pessimistic": 0.14754098360655737,
+    "top5_optimistic": 0.25175644028103045
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42,
+    "unit": "PMID"
+  }
+}

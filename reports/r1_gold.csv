@@ -1,0 +1,101 @@
+phrase,gold_hpo,gold_name,note
+recurrent seizures in childhood,HP:0001250,Seizure,neuro
+generalized tonic clonic convulsions,HP:0002069,Bilateral tonic-clonic seizure,neuro
+brief staring spells,HP:0002121,Generalized non-motor (absence) seizure,neuro
+infantile epileptic spasms,HP:0012469,Infantile spasms,neuro
+prolonged convulsive status,HP:0002133,Status epilepticus,neuro
+fever triggered seizures,HP:0002373,Febrile seizure (within the age range of 3 months to 6 years),neuro
+sudden myoclonic jerks,HP:0001336,Myoclonus,neuro
+low muscle tone in infancy,HP:0001252,Hypotonia,neuro
+severe neonatal floppiness,HP:0001319,Neonatal hypotonia,neuro
+increased limb tone and stiffness,HP:0001257,Spasticity,neuro
+delayed motor and cognitive milestones,HP:0001263,Global developmental delay,neuro
+delayed language and speech acquisition,HP:0000750,Delayed speech and language development,neuro
+slow gross motor skill attainment,HP:0001270,Motor delay,neuro
+loss of previously acquired skills,HP:0002376,Developmental regression,neuro
+mild cognitive impairment,HP:0001256,Mild intellectual disability,neuro; reviewed: name fixed from Intellectual disability mild
+severe cognitive disability,HP:0010864,Severe intellectual disability,neuro; reviewed: name fixed from Intellectual disability severe
+unsteady wide based gait,HP:0002066,Gait ataxia,neuro
+poor coordination and truncal imbalance,HP:0001251,Ataxia,neuro
+involuntary sustained muscle twisting,HP:0001332,Dystonia,neuro
+jerky irregular involuntary movements,HP:0002072,Chorea,neuro
+rhythmic hand shaking,HP:0001337,Tremor,neuro
+exaggerated knee and ankle reflexes,HP:0001347,Hyperreflexia,neuro
+absent knee and ankle reflexes,HP:0001284,Areflexia,neuro
+reduced deep tendon jerk responses,HP:0001265,Hyporeflexia,neuro
+progressive muscle weakness in legs,HP:0007340,Lower limb muscle weakness,neuro
+proximal limb girdle weakness,HP:0003701,Proximal muscle weakness,neuro
+weakness of facial muscles on both sides,HP:0001349,Facial diplegia,neuro
+impaired eye tracking and nystagmus,HP:0000639,Nystagmus,neuro
+difficulty swallowing liquids,HP:0002015,Dysphagia,neuro
+slurred and unclear speech,HP:0001260,Dysarthria,neuro
+head circumference below normal range,HP:0000252,Microcephaly,neuro
+abnormally large head size,HP:0000256,Macrocephaly,neuro
+enlarged cerebral ventricles on MRI,HP:0002119,Ventriculomegaly,neuro
+fluid accumulation in brain ventricles,HP:0000238,Hydrocephalus,neuro
+thin or absent corpus callosum,HP:0007370,Aplasia/Hypoplasia of the corpus callosum,neuro; reviewed: changed from HP:0001274
+small underdeveloped cerebellum,HP:0001321,Cerebellar hypoplasia,neuro
+progressive cerebellar volume loss,HP:0001272,Cerebellar atrophy,neuro
+diffuse cerebral white matter delay,HP:0002188,Delayed CNS myelination,neuro; reviewed: changed from HP:0012448
+smooth cerebral cortex on MRI,HP:0001339,Lissencephaly,neuro
+excessive small cortical folds,HP:0002126,Polymicrogyria,neuro
+diffuse brain volume loss,HP:0002059,Cerebral atrophy,neuro
+impaired social communication and autism,HP:0000717,Autism,neuro
+hyperactive and impulsive behavior,HP:0000752,Hyperactivity,neuro
+frequent aggressive behavioral outbursts,HP:0000718,Aggressive behavior,neuro
+chronic difficulty falling asleep,HP:0031354,Sleep onset insomnia,neuro; reviewed: changed from HP:0002360
+sensory loss in distal feet,HP:0002936,Distal sensory impairment,neuro; reviewed: changed from HP:0009830
+impaired pain and temperature sensation,HP:0007328,Impaired pain sensation,neuro
+cannot walk independently,HP:0002540,Inability to walk,neuro
+toe walking gait pattern,HP:0030051,Tip-toe gait,neuro
+progressive optic nerve pallor,HP:0000648,Optic atrophy,neuro
+recurrent severe migraine headaches,HP:0002076,Migraine,neuro
+episodic vertigo and dizziness,HP:0002321,Vertigo,neuro
+unilateral facial nerve paralysis,HP:0012799,Unilateral facial palsy,neuro; reviewed: changed from HP:0010628
+impaired vertical eye movements,HP:0000511,Vertical supranuclear gaze palsy,neuro
+slowed motor nerve conduction speed,HP:0003431,Decreased motor nerve conduction velocity,neuro; reviewed: changed from HP:0000762
+short overall body height,HP:0004322,Short stature,growth
+poor weight gain in infancy,HP:0001508,Failure to thrive,growth
+excessive tall body height,HP:0000098,Tall stature,growth
+excessive body weight and obesity,HP:0001513,Obesity,growth
+feeding problems in early infancy,HP:0008872,Feeding difficulties in infancy,gi
+frequent acid reflux and vomiting,HP:0002020,Gastroesophageal reflux,gi
+chronic severe constipation,HP:0002019,Constipation,gi
+enlarged liver on abdominal exam,HP:0002240,Hepatomegaly,gi
+enlarged spleen on exam,HP:0001744,Splenomegaly,gi
+small recessed lower jaw,HP:0000347,Micrognathia,craniofacial
+widely spaced eyes on exam,HP:0000316,Hypertelorism,craniofacial
+upper eyelid drooping on exam,HP:0000508,Ptosis,craniofacial
+misaligned eyes or squint,HP:0000486,Strabismus,ophth
+clouding of the eye lens,HP:0000518,Cataract,ophth
+severe nearsightedness,HP:0011003,High myopia,ophth; reviewed: changed from HP:0000545
+progressive retinal degeneration,HP:0000546,Retinal degeneration,ophth; reviewed: changed from HP:0000510
+inner ear sensorineural hearing loss,HP:0000407,Sensorineural hearing impairment,audio
+conductive ear hearing loss,HP:0000405,Conductive hearing impairment,audio
+opening in the roof of mouth,HP:0000175,Cleft palate,craniofacial
+low positioned ears,HP:0000369,Low-set ears,craniofacial
+broad depressed nasal bridge,HP:0000431,Wide nasal bridge,craniofacial
+curved spine deformity,HP:0002650,Scoliosis,msk
+forward rounding of upper back,HP:0002808,Kyphosis,msk
+overly flexible loose joints,HP:0001382,Joint hypermobility,msk
+fixed joint contractures,HP:0001371,Flexion contracture,msk
+inward turned clubbed feet,HP:0001762,Talipes equinovarus,msk
+long slender fingers and toes,HP:0001166,Arachnodactyly,msk
+extra fingers or toes,HP:0010442,Polydactyly,msk
+fused adjacent fingers,HP:0006101,Finger syndactyly,msk; reviewed: changed from HP:0001159
+sunken inward chest wall,HP:0000767,Pectus excavatum,msk
+protruding pigeon chest deformity,HP:0000768,Pectus carinatum,msk
+hole between heart ventricles,HP:0001629,Ventricular septal defect,cardio
+hole between upper heart chambers,HP:0001631,Atrial septal defect,cardio
+thickened heart muscle wall,HP:0001639,Hypertrophic cardiomyopathy,cardio
+enlarged weakened heart muscle,HP:0001644,Dilated cardiomyopathy,cardio
+irregular heart rhythm,HP:0011675,Arrhythmia,cardio
+prolonged QT on ECG,HP:0001657,Prolonged QT interval,cardio
+multiple cafe au lait skin spots,HP:0000957,Cafe-au-lait spot,derm
+dry scaly ichthyotic skin,HP:0008064,Ichthyosis,derm
+red itchy eczematous rash,HP:0000964,Eczematoid dermatitis,derm; reviewed: name fixed from Eczema
+patchy loss of skin pigment,HP:0001010,Hypopigmentation of the skin,derm
+elevated blood lactic acid,HP:0002151,Increased circulating lactate concentration,metab; reviewed: name fixed from Increased serum lactate
+low blood sugar episodes,HP:0001943,Hypoglycemia,metab
+high blood creatine kinase levels,HP:0003236,Elevated circulating creatine kinase activity,metab; reviewed: name fixed from Elevated circulating creatine kinase concentration
+chronic kidney function decline,HP:0012622,Chronic kidney disease,renal
