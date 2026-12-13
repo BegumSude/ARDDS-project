@@ -26,11 +26,11 @@ Downloads `hp.obo`, `phenotype.hpoa`, and `genes_to_disease.txt` from HPO releas
 ```
 
 ## Optional: Semantic HPO Search (R1)
-Adds meaning-based term search next to word matching. It runs locally (no network at runtime) with the open embedding model `nomic-embed-text-v1.5` (84 MB, Apache-2.0) through llama.cpp. Without these steps the app uses word matching only.
+Adds meaning-based term search next to word matching. It runs locally (no network at runtime) with the biomedical embedding model `FremyCompany/BioLORD-2023` (419 MB) through sentence-transformers; `--backend nomic` uses the general-purpose `nomic-embed-text-v1.5` through llama.cpp instead. Without these steps the app uses word matching only. R1 Top-3: 58.0% lexical, 66.0% nomic, 73.0% BioLORD (target 85%).
 
 ```bash
 .venv/bin/pip install -r requirements-semantic.txt
-.venv/bin/python scripts/setup_embeddings.py   # copies/downloads the model, embeds all HPO terms once (~2 min on an M1 Pro)
+.venv/bin/python scripts/setup_embeddings.py   # downloads BioLORD-2023, embeds all HPO names once (~2 min on an M1 Pro)
 ```
 
 ## Run Tests
@@ -57,7 +57,7 @@ Open `http://localhost:8501` in your browser. All computation runs locally; the 
 # 1,000-query re-ranking latency benchmark (R6)
 .venv/bin/python scripts/time_rerank.py
 
-# R1 term search evaluation (lexical; add --mode hybrid for lexical + semantic)
+# R1 term search evaluation (lexical; add --mode hybrid for lexical + semantic, ARDDS_EMBED_BACKEND=biolord|nomic)
 .venv/bin/python scripts/eval_r1.py
 ```
 *(Note: `--split test` is locked by `config/ranker.sha256` and refuses to run if `reports/test_final.json` already exists.)*

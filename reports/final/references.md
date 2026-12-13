@@ -23,4 +23,5 @@ gdpr2016: European Parliament and Council of the European Union, "Regulation (EU
 kvkk2016: Republic of Türkiye, *Law No. 6698 on the Protection of Personal Data (KVKK)*, Official Gazette no. 29677, Apr. 2016.
 iec62304: International Electrotechnical Commission, *Medical Device Software — Software Life Cycle Processes*, IEC 62304:2006+AMD1:2015, 2015.
 iec62366: International Electrotechnical Commission, *Medical Devices — Part 1: Application of Usability Engineering to Medical Devices*, IEC 62366-1:2015, 2015.
+remy2024: F. Remy, K. Demuynck and T. Demeester, "BioLORD-2023: Semantic textual representations fusing large language models and clinical knowledge graph insights," *J. Am. Med. Inform. Assoc.*, vol. 31, no. 9, pp. 1844–1855, 2024. Model: FremyCompany/BioLORD-2023. [Online]. Available: https://huggingface.co/FremyCompany/BioLORD-2023
 khandani2005: S. Khandani, "Engineering design process," handout, 2005.

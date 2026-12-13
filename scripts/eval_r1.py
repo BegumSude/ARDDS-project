@@ -56,9 +56,11 @@ def main() -> int:
     ap.add_argument("--mode", choices=("lexical", "hybrid"), default="lexical")
     args = ap.parse_args()
     onto = load_ontology(DATA_DIR / "hp.obo")
-    out_path = OUT_PATH if args.mode == "lexical" else OUT_PATH.with_name("r1_result_hybrid.json")
+    ap_backend = __import__("os").environ.get("ARDDS_EMBED_BACKEND", "nomic")
+    out_path = (OUT_PATH if args.mode == "lexical" else OUT_PATH.with_name(
+        "r1_result_hybrid.json" if ap_backend == "nomic" else f"r1_result_hybrid_{ap_backend}.json"))
     if args.mode == "hybrid":
-        sem = load_semantic_index(onto)
+        sem = load_semantic_index(onto, backend=ap_backend)
         if sem is None:
             print("semantic index unavailable: run scripts/setup_embeddings.py first")
             return 2
@@ -138,6 +140,7 @@ def main() -> int:
             for fname, info in versions.get("files", {}).items()
         },
         "mode": args.mode,
+        "embedding_backend": ap_backend if args.mode == "hybrid" else None,
         "search_p95_ms": sorted(times_ms)[int(0.95 * (len(times_ms) - 1))] if times_ms else None,
         "n_phrases": n,
         "exact_copy_count": len(exact_copies),

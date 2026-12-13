@@ -1,3 +1,6 @@
 # Optional: local semantic HPO search (R1). Without it, search falls back to word matching.
-# After installing, run: .venv/bin/python scripts/setup_embeddings.py
+# After installing, run: .venv/bin/python scripts/setup_embeddings.py   (downloads BioLORD-2023, 419 MB)
+torch==2.15.0
+sentence-transformers==6.3.0
+# Alternative general-purpose model (scripts/setup_embeddings.py --backend nomic)
 llama-cpp-python==0.3.38

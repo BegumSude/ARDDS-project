@@ -1,0 +1,419 @@
+{
+  "generated_at": "2026-12-13T16:12:07.774108+00:00",
+  "config_sha256": "360d2c8544f769f4d58caf24b61370367fe3858a3d4624beeb5d9e3fc1aed246",
+  "data_versions": {
+    "genes_to_disease.txt": {
+      "release": "v2026-09-01",
+      "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+      "version_line": null
+    },
+    "hp.obo": {
+      "release": "v2026-09-01",
+      "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+      "version_line": "data-version: hp/releases/2026-09-01"
+    },
+    "phenotype.hpoa": {
+      "release": "v2026-09-01",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "version_line": "#version: 2026-09-02"
+    }
+  },
+  "mode": "hybrid",
+  "embedding_backend": "biolord",
+  "search_p95_ms": 278.3103750552982,
+  "n_phrases": 100,
+  "exact_copy_count": 0,
+  "exact_copies": [],
+  "invalid_gold_count": 0,
+  "top1_hits": 49,
+  "top3_hits": 73,
+  "near_hits": 8,
+  "top1_acc": 0.49,
+  "top3_acc": 0.73,
+  "top3_or_near_acc": 0.81,
+  "r1_target": 0.85,
+  "r1_pass": false,
+  "missed_count": 19,
+  "missed": [
+    {
+      "row": 5,
+      "phrase": "prolonged convulsive status",
+      "gold_hpo": "HP:0002133",
+      "gold_name": "Status epilepticus",
+      "top3": [
+        {
+          "id": "HP:0032660",
+          "name": "Convulsive status epilepticus"
+        },
+        {
+          "id": "HP:0032661",
+          "name": "Generalized convulsive status epilepticus"
+        },
+        {
+          "id": "HP:0032662",
+          "name": "Focal-onset seizure evolving into bilateral convulsive status epilepticus"
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "phrase": "increased limb tone and stiffness",
+      "gold_hpo": "HP:0001257",
+      "gold_name": "Spasticity",
+      "top3": [
+        {
+          "id": "HP:0007066",
+          "name": "Proximal limb muscle stiffness"
+        },
+        {
+          "id": "HP:0002509",
+          "name": "Limb hypertonia"
+        },
+        {
+          "id": "HP:0007156",
+          "name": "Asymmetric limb muscle stiffness"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "phrase": "mild cognitive impairment",
+      "gold_hpo": "HP:0001256",
+      "gold_name": "Mild intellectual disability",
+      "top3": [
+        {
+          "id": "HP:0100543",
+          "name": "Cognitive impairment"
+        },
+        {
+          "id": "HP:0001263",
+          "name": "Global developmental delay"
+        },
+        {
+          "id": "HP:0032680",
+          "name": "Focal cognitive seizure"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "phrase": "unsteady wide based gait",
+      "gold_hpo": "HP:0002066",
+      "gold_name": "Gait ataxia",
+      "top3": [
+        {
+          "id": "HP:0002136",
+          "name": "Broad-based gait"
+        },
+        {
+          "id": "HP:0002317",
+          "name": "Unsteady gait"
+        },
+        {
+          "id": "HP:0012407",
+          "name": "Scissor gait"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "phrase": "involuntary sustained muscle twisting",
+      "gold_hpo": "HP:0001332",
+      "gold_name": "Dystonia",
+      "top3": [
+        {
+          "id": "HP:0004305",
+          "name": "Involuntary movements"
+        },
+        {
+          "id": "HP:0100660",
+          "name": "Dyskinesia"
+        },
+        {
+          "id": "HP:0001281",
+          "name": "Tetany"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "phrase": "rhythmic hand shaking",
+      "gold_hpo": "HP:0001337",
+      "gold_name": "Tremor",
+      "top3": [
+        {
+          "id": "HP:0200085",
+          "name": "Limb tremor"
+        },
+        {
+          "id": "HP:0002378",
+          "name": "Hand tremor"
+        },
+        {
+          "id": "HP:5200056",
+          "name": "Limited head nodding or shaking"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "phrase": "exaggerated knee and ankle reflexes",
+      "gold_hpo": "HP:0001347",
+      "gold_name": "Hyperreflexia",
+      "top3": [
+        {
+          "id": "HP:0007083",
+          "name": "Hyperactive patellar reflex"
+        },
+        {
+          "id": "HP:0033206",
+          "name": "Hyperactive Achilles reflex"
+        },
+        {
+          "id": "HP:0200101",
+          "name": "Decreased/absent ankle reflexes"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "phrase": "absent knee and ankle reflexes",
+      "gold_hpo": "HP:0001284",
+      "gold_name": "Areflexia",
+      "top3": [
+        {
+          "id": "HP:0003438",
+          "name": "Absent Achilles reflex"
+        },
+        {
+          "id": "HP:0200101",
+          "name": "Decreased/absent ankle reflexes"
+        },
+        {
+          "id": "HP:0006844",
+          "name": "Absent patellar reflexes"
+        }
+      ]
+    },
+    {
+      "row": 27,
+      "phrase": "weakness of facial muscles on both sides",
+      "gold_hpo": "HP:0001349",
+      "gold_name": "Facial diplegia",
+      "top3": [
+        {
+          "id": "HP:0430025",
+          "name": "Bilateral facial palsy"
+        },
+        {
+          "id": "HP:0030319",
+          "name": "Weakness of facial musculature"
+        },
+        {
+          "id": "HP:0012799",
+          "name": "Unilateral facial palsy"
+        }
+      ]
+    },
+    {
+      "row": 30,
+      "phrase": "slurred and unclear speech",
+      "gold_hpo": "HP:0001260",
+      "gold_name": "Dysarthria",
+      "top3": [
+        {
+          "id": "HP:0001350",
+          "name": "Slurred speech"
+        },
+        {
+          "id": "HP:0007164",
+          "name": "Slowed slurred speech"
+        },
+        {
+          "id": "HP:0001344",
+          "name": "Absent speech"
+        }
+      ]
+    },
+    {
+      "row": 38,
+      "phrase": "diffuse cerebral white matter delay",
+      "gold_hpo": "HP:0002188",
+      "gold_name": "Delayed CNS myelination",
+      "top3": [
+        {
+          "id": "HP:0007204",
+          "name": "Diffuse white matter abnormalities"
+        },
+        {
+          "id": "HP:0002500",
+          "name": "Abnormal cerebral white matter morphology"
+        },
+        {
+          "id": "HP:0007162",
+          "name": "Diffuse demyelination of the cerebral white matter"
+        }
+      ]
+    },
+    {
+      "row": 39,
+      "phrase": "smooth cerebral cortex on MRI",
+      "gold_hpo": "HP:0001339",
+      "gold_name": "Lissencephaly",
+      "top3": [
+        {
+          "id": "HP:0002472",
+          "name": "Small cerebral cortex"
+        },
+        {
+          "id": "HP:0006891",
+          "name": "Thick cerebral cortex"
+        },
+        {
+          "id": "HP:0002538",
+          "name": "Abnormal cerebral cortex morphology"
+        }
+      ]
+    },
+    {
+      "row": 40,
+      "phrase": "excessive small cortical folds",
+      "gold_hpo": "HP:0002126",
+      "gold_name": "Polymicrogyria",
+      "top3": [
+        {
+          "id": "HP:0002539",
+          "name": "Cortical dysplasia"
+        },
+        {
+          "id": "HP:0000803",
+          "name": "Renal cortical cysts"
+        },
+        {
+          "id": "HP:0005652",
+          "name": "Cortical sclerosis"
+        }
+      ]
+    },
+    {
+      "row": 41,
+      "phrase": "diffuse brain volume loss",
+      "gold_hpo": "HP:0002059",
+      "gold_name": "Cerebral atrophy",
+      "top3": [
+        {
+          "id": "HP:0002283",
+          "name": "Global brain atrophy"
+        },
+        {
+          "id": "HP:0002529",
+          "name": "Neuronal loss in central nervous system"
+        },
+        {
+          "id": "HP:0002181",
+          "name": "Cerebral edema"
+        }
+      ]
+    },
+    {
+      "row": 54,
+      "phrase": "impaired vertical eye movements",
+      "gold_hpo": "HP:0000511",
+      "gold_name": "Vertical supranuclear gaze palsy",
+      "top3": [
+        {
+          "id": "HP:0025721",
+          "name": "Limited vertical extraocular movement"
+        },
+        {
+          "id": "HP:0000496",
+          "name": "Abnormality of eye movement"
+        },
+        {
+          "id": "HP:0000641",
+          "name": "Dysmetric saccades"
+        }
+      ]
+    },
+    {
+      "row": 84,
+      "phrase": "fused adjacent fingers",
+      "gold_hpo": "HP:0006101",
+      "gold_name": "Finger syndactyly",
+      "top3": [
+        {
+          "id": "HP:0009700",
+          "name": "Finger symphalangism"
+        },
+        {
+          "id": "HP:0004218",
+          "name": "Fifth finger symphalangism"
+        },
+        {
+          "id": "HP:0009545",
+          "name": "Second finger symphalangism"
+        }
+      ]
+    },
+    {
+      "row": 85,
+      "phrase": "sunken inward chest wall",
+      "gold_hpo": "HP:0000767",
+      "gold_name": "Pectus excavatum",
+      "top3": [
+        {
+          "id": "HP:0000765",
+          "name": "Abnormal thorax morphology"
+        },
+        {
+          "id": "HP:0005257",
+          "name": "Thoracic hypoplasia"
+        },
+        {
+          "id": "HP:0000774",
+          "name": "Narrow chest"
+        }
+      ]
+    },
+    {
+      "row": 95,
+      "phrase": "red itchy eczematous rash",
+      "gold_hpo": "HP:0000964",
+      "gold_name": "Eczematoid dermatitis",
+      "top3": [
+        {
+          "id": "HP:0000989",
+          "name": "Pruritus"
+        },
+        {
+          "id": "HP:0000988",
+          "name": "Skin rash"
+        },
+        {
+          "id": "HP:0040324",
+          "name": "Heliotrope rash"
+        }
+      ]
+    },
+    {
+      "row": 97,
+      "phrase": "elevated blood lactic acid",
+      "gold_hpo": "HP:0002151",
+      "gold_name": "Increased circulating lactate concentration",
+      "top3": [
+        {
+          "id": "HP:0002490",
+          "name": "Increased CSF lactate"
+        },
+        {
+          "id": "HP:0003648",
+          "name": "Lacticaciduria"
+        },
+        {
+          "id": "HP:0003128",
+          "name": "Lactic acidosis"
+        }
+      ]
+    }
+  ]
+}

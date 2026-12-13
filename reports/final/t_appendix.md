@@ -14,7 +14,7 @@ The appendices support the main text. Appendix A is the user manual, Appendix B 
 2. `.venv/bin/pip install -r requirements.txt` and `.venv/bin/pip install -e .` — install the libraries and the `ardds` package.
 3. `.venv/bin/python scripts/setup_data.py` — download the three HPO files and check their SHA-256 digests. The script stops if a digest does not match.
 4. Optional check: `.venv/bin/python -m pytest -q` should report `107 passed`.
-5. Optional semantic search: `.venv/bin/pip install -r requirements-semantic.txt` and `.venv/bin/python scripts/setup_embeddings.py` (gets the 84 MB model and embeds all terms once, about 2 minutes on an M1 Pro). Without this step the search works by word matching only.
+5. Optional semantic search: `.venv/bin/pip install -r requirements-semantic.txt` and `.venv/bin/python scripts/setup_embeddings.py` (downloads the 419 MB BioLORD-2023 model and embeds all 44,994 term names once, about 2 minutes on an M1 Pro). Without this step the search works by word matching only.
 
 **A.2 Starting and stopping.** Run `./run.sh` and open **http://localhost:8501** in a browser. Stop the application with `Ctrl + C` in the terminal. Closing the browser tab or reloading the page clears the patient profile.
 
@@ -106,7 +106,7 @@ All files are in `reports/` of the repository and were produced by the scripts n
 | `ablation_dev.json`, `ablation_dev.md` | 16-condition development ablation | {tbl:ablation} |
 | `test_final.json`, `test_final.md` | Single locked test run (C1 and C2) | {tbl:test} |
 | `r3_robustness.json`, `r3_robustness.md` | R3 robustness and publication bootstrap | {tbl:robust} |
-| `r1_gold.csv`, `r1_review.md`, `r1_result.json`, `r1_result_hybrid.json` | R1 phrase set, review, lexical and hybrid results | T1 |
+| `r1_gold.csv`, `r1_review.md`, `r1_result.json`, `r1_result_hybrid.json`, `r1_result_hybrid_biolord.json`, `search_latency_biolord.json` | R1 phrase set, review, lexical and hybrid results, search latency | T1 |
 | `r5_audit.json`, `r5_audit_synthetic.json` | R5 output audit | T5 |
 | `latency.json` | R6 timing over 1,000 queries | T6 |
 | `verification.md` | R1–R9 verification matrix | {tbl:tests} |

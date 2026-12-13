@@ -35,6 +35,9 @@ MODEL_URL = (
     "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/"
     "nomic-embed-text-v1.5.Q4_K_M.gguf"
 )
+BIOLORD_DIR = ROOT / "data" / "models" / "BioLORD-2023"
+BIOLORD_CACHE = ROOT / "data" / "cache" / "hpo_embeddings_biolord.npz"
+BIOLORD_REPO = "FremyCompany/BioLORD-2023"
 DOC_PREFIX = "search_document: "
 QUERY_PREFIX = "search_query: "
 RRF_K = 60
@@ -98,18 +101,28 @@ def _ontology_key(onto: Ontology, ids: list[str]) -> str:
 
 @dataclass
 class SemanticIndex:
-    ids: list[str]
-    matrix: np.ndarray  # unit-normalised term embeddings, float32
+    ids: list[str]  # one row per vector; a term may own several rows (label and synonyms)
+    matrix: np.ndarray  # unit-normalised embeddings, float32
     embed: Embedder
+    query_prefix: str = QUERY_PREFIX
 
     def rank(self, query: str, k: int = POOL) -> list[tuple[str, float]]:
-        q = self.embed([QUERY_PREFIX + query])
+        q = self.embed([self.query_prefix + query])
         q = _unit(q.astype(np.float32))[0]
         sims = self.matrix @ q
-        k = min(k, len(self.ids))
-        top = np.argpartition(-sims, k - 1)[:k]
+        n = min(len(self.ids), k * 8)
+        top = np.argpartition(-sims, n - 1)[:n]
         top = top[np.argsort(-sims[top], kind="stable")]
-        return [(self.ids[i], float(sims[i])) for i in top]
+        out: list[tuple[str, float]] = []
+        seen: set[str] = set()
+        for i in top:  # best-matching row per term
+            tid = self.ids[i]
+            if tid not in seen:
+                seen.add(tid)
+                out.append((tid, float(sims[i])))
+                if len(out) == k:
+                    break
+        return out
 
 
 def build_embeddings(onto: Ontology, embed: Embedder, batch: int = 64,
@@ -124,20 +137,87 @@ def build_embeddings(onto: Ontology, embed: Embedder, batch: int = 64,
     return ids, _unit(np.vstack(rows).astype(np.float32))
 
 
+def term_names(info: dict[str, Any]) -> list[str]:
+    """Label and distinct synonyms of a term (each embedded separately for BioLORD)."""
+    out, seen = [], set()
+    for s in [info["name"], *info["synonyms"]]:
+        key = normalize_text(s)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(s)
+    return out
+
+
+def st_embedder(path: Path, device: str | None = None) -> Embedder:
+    """Sentence-transformers model (BioLORD-2023). Bulk embedding uses the Apple GPU (MPS) when
+    available; single queries run on the CPU, which avoids GPU re-compilation for every new
+    query length and keeps latency steady."""
+    import torch
+    from sentence_transformers import SentenceTransformer
+
+    device = device or ("mps" if torch.backends.mps.is_available() else "cpu")
+    model = SentenceTransformer(str(path), device=device)
+
+    def embed(texts: Sequence[str]) -> np.ndarray:
+        return model.encode(list(texts), batch_size=256, convert_to_numpy=True, normalize_embeddings=True)
+
+    return embed
+
+
+def build_name_embeddings(onto: Ontology, embed: Embedder, batch: int = 2048,
+                          progress: Callable[[int, int], None] | None = None) -> tuple[list[str], np.ndarray]:
+    ids: list[str] = []
+    texts: list[str] = []
+    for tid in sorted(t for t, info in onto.terms.items() if not info["obsolete"] and info["name"]):
+        for name in term_names(onto.terms[tid]):
+            ids.append(tid)
+            texts.append(name)
+    rows = []
+    for start in range(0, len(texts), batch):
+        rows.append(embed(texts[start:start + batch]))
+        if progress:
+            progress(min(start + batch, len(texts)), len(texts))
+    return ids, _unit(np.vstack(rows).astype(np.float32))
+
+
 def save_embeddings(path: Path, onto: Ontology, ids: list[str], matrix: np.ndarray, model: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, ids=np.array(ids), matrix=matrix.astype(np.float16),
-                        key=np.array(_ontology_key(onto, ids)), model=np.array(model.name))
+                        key=np.array(_ontology_key(onto, sorted(set(ids)))), model=np.array(model.name))
 
 
-def load_semantic_index(onto: Ontology, cache: Path = DEFAULT_CACHE,
-                        embedder: Embedder | None = None) -> SemanticIndex | None:
-    """Load the cached term embeddings and the query model; ``None`` if either is unavailable."""
+def load_semantic_index(onto: Ontology, cache: Path | None = None,
+                        embedder: Embedder | None = None, backend: str | None = None) -> SemanticIndex | None:
+    """Load the cached term embeddings and the query model; ``None`` if either is unavailable.
+
+    Backend: ``ARDDS_EMBED_BACKEND`` (``biolord`` or ``nomic``); by default BioLORD when its
+    model and embeddings are present, otherwise nomic.
+    """
+    backend = backend or os.environ.get("ARDDS_EMBED_BACKEND")
+    if backend is None and cache is None:
+        backend = "biolord" if BIOLORD_CACHE.exists() and BIOLORD_DIR.exists() else "nomic"
+    if backend == "biolord":
+        cache = cache or BIOLORD_CACHE
+        if not cache.exists():
+            return None
+        data = np.load(cache, allow_pickle=False)
+        ids = [str(x) for x in data["ids"]]
+        if str(data["key"]) != _ontology_key(onto, sorted(set(ids))):
+            return None
+        if embedder is None:
+            if not BIOLORD_DIR.exists():
+                return None
+            try:
+                embedder = st_embedder(BIOLORD_DIR, device="cpu")
+            except Exception:  # missing torch / sentence-transformers: lexical search only
+                return None
+        return SemanticIndex(ids=ids, matrix=data["matrix"].astype(np.float32), embed=embedder, query_prefix="")
+    cache = cache or DEFAULT_CACHE
     if not cache.exists():
         return None
     data = np.load(cache, allow_pickle=False)
     ids = [str(x) for x in data["ids"]]
-    if str(data["key"]) != _ontology_key(onto, ids):
+    if str(data["key"]) != _ontology_key(onto, sorted(set(ids))):
         return None  # embeddings were built for another HPO release
     if embedder is None:
         path = model_path()

@@ -277,7 +277,7 @@ def s04_requirements(prs, n):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     title(s, "7 of 9 requirements pass; R1 and R3 fall short", "Verification against R1–R9")
     reqs = [
-        ("R1", "HPO term suggestion", "Top-3 66.0% (target ≥ 85%)", False),
+        ("R1", "HPO term suggestion", "Top-3 73.0% (target ≥ 85%)", False),
         ("R2", "Three-state editing", "100% of terms editable", True),
         ("R3", "Neuro Top-5 and CI vs. C1", "28.71%, CIs overlap C1", False),
         ("R4", "≤ 5 candidates, abstention", "100% correct behavior", True),
@@ -307,8 +307,8 @@ def s04_requirements(prs, n):
     footer(s, n)
     notes(s, "We verified nine formal requirements. Seven pass. R2, R4, R5, R7, R8 and R9 are about safe "
              "behavior and are checked by automated tests; R6, latency, passes by two orders of magnitude. "
-             "Two fail and we report them openly: R1, term search reaches 66 percent Top-3 against an "
-             "85 percent target, up from 58 percent after we added local semantic search, and R3, nervous-system recall, which we explain on the results slide. "
+             "Two fail and we report them openly: R1, term search reaches 73 percent Top-3 against an "
+             "85 percent target, up from 58 percent after we added local biomedical semantic search, and R3, nervous-system recall, which we explain on the results slide. "
              "107 automated tests pass.")
 
 
@@ -574,7 +574,7 @@ def s11_limits(prs, n):
     title(s, "What limits ARDDS today, and what comes next", "Limitations and future work")
     cols = [
         ("Limitations", CORAL, CORAL_BG, [
-            "Search still misses paraphrases (R1: 66.0% Top-3)",
+            "Search confuses close HPO terms (R1: 73.0% Top-3)",
             "Small, clustered nervous-system test set (R3)",
             "Score ties on generic profiles",
             "No clinician usability study yet",
@@ -582,7 +582,7 @@ def s11_limits(prs, n):
             "Optional LLM assistant not evaluated",
         ]),
         ("Future work", TEAL, CARD, [
-            "Biomedical embedding model for HPO search",
+            "Fine-tune term search on HPO synonyms",
             "Clinician validation and SUS study (target ≥ 70)",
             "Stratified group k-fold by paper and organ system",
             "Validated Turkish clinical front end",
@@ -599,10 +599,10 @@ def s11_limits(prs, n):
             badge(s, x + 0.35, y - 0.05, str(j + 1), d=0.36, fill=color, size=12)
             text(s, x + 0.9, y, 4.85, 0.6, item, size=15, color=INK, anchor=MSO_ANCHOR.TOP)
     footer(s, n)
-    notes(s, "The main limits: search still misses some paraphrases even with the general-purpose embedding model, the nervous-system test set is "
+    notes(s, "The main limits: term search still confuses closely related HPO terms even with a biomedical model, the nervous-system test set is "
              "small and clustered, generic profiles tie, we had no clinicians for a usability study, input is "
              "English-first, and the optional assistant was not evaluated. Each one maps to a next step: "
-             "a biomedical search model, a clinician and SUS study with the protocol we already prepared, grouped "
+             "fine-tuned term search, a clinician and SUS study with the protocol we already prepared, grouped "
              "cross-validation, a validated Turkish layer, and genomic hooks in the style of LIRICAL and "
              "Exomiser, each behind clinical validation.")
 
