@@ -82,7 +82,7 @@ Sen bu projede kıdemli Python geliştiricisi ve biyoinformatik mühendisisin. P
 - savunma soru-cevapları, demo akışı,
 - kaynak kod zip'i.
 
-**Çıkış dışı:** serbest metin NLP/LLM, Türkçe girdi, laboratuvar değeri girişi, REST API, çok kullanıcı, gerçek hasta verisi, katılımcılı kullanılabilirlik testi (yerine uzman incelemesi), klinisyen doğrulaması.
+**Çıkış dışı:** serbest metin NLP/LLM (bulgu girişi ve sıralama için; Revizyon 6'daki isteğe bağlı, varsayılanda kapalı açıklama asistanı bu kuralın sınırlı bir istisnasıdır), Türkçe girdi, laboratuvar değeri girişi, REST API, çok kullanıcı, gerçek hasta verisi, katılımcılı kullanılabilirlik testi (yerine uzman incelemesi), klinisyen doğrulaması.
 
 **Yöntem (Ödev 2 karar matrisi, C2 = 3,85)**
 - **C2:** ata yayılımlı, IC ağırlıklı eşleştirme.
@@ -214,6 +214,7 @@ Her birim aynı şablonla yazılır.
 - **Ayar düğmeleri:** Öneri sayısı. Kırmızı bayrak maddeleri.
 - **Başlangıç hedefi:** R2 %100. Uygulama `streamlit run` ile hatasız açılır.
 - **Revizyon 5 eklemeleri:** iki sütunlu düzen (solda giriş, sağda canlı sonuç); ekledikten sonra arama kutusu temizlenir; 44 sık bulgu Türkçe veya İngilizce adla aranır/seçilir (`ardds.common_findings`, yalnız giriş yardımı; arama motoru U3 ve sıralama değişmez, R1 ölçümüne girmez); tek tıkla örnek vaka (dev bölmesi); durumlar yatay düğmeler.
+- **Revizyon 6 eklemeleri (Begüm'ün tasarımı):** numaralı üç panel (1 Klinik bulgu ekle, 2 Hastanın bulguları, 3 Aday hastalıklar); yaş, cinsiyet, örnek vaka ve kırmızı bayraklar kenar çubuğunda; aday kartı kapalıyken de "Sıralama gerekçesi", eşleşen/çelişen/kaydedilmemiş sayıları ve kısa önizleme görünür, tam kanıt ve gen paneli kartın içindedir; yerel CSS teması (`app/styles.css`). İsteğe bağlı asistan açıksa üçüncü sütun olarak görünür (ayrıntı §4).
 - **Mini örnek:** "fits" yaz → Seizure seç → present → kaldır.
 - **Kaçınılacaklar:** Girilmemiş terimi absent göstermek. Engelleyici açılır pencere.
 - **Bağımlılıklar:** U3, U4.
@@ -260,7 +261,8 @@ Her birim aynı şablonla yazılır.
 - **Sunucu:** aynı bilgisayarda Streamlit (`localhost:8501`).
 - **Uygulama mantığı:** Python paketi `ardds`.
 - **Veri:** yerel dosyalar.
-- **İstemci-sunucu sınırı:** Bütün hesaplama sunucu tarafında, aynı makinede yapılır. Dış ağa yalnız `M0-02` veri indirmesi sırasında çıkılır. Uygulama çalışırken dışarıya istek gönderilmez.
+- **İstemci-sunucu sınırı:** Bütün hesaplama sunucu tarafında, aynı makinede yapılır. Dış ağa yalnız `M0-02` veri indirmesi sırasında çıkılır. Uygulama çalışırken dışarıya istek gönderilmez. **Tek istisna (Revizyon 6):** isteğe bağlı açıklama asistanı `ARDDS_AI_ENABLED=1` ve bir API anahtarıyla açıldığında, kullanıcı bir soru sorduğunda veya "Uyarıları AI ile açıkla" düğmesine bastığında seçilen LLM sağlayıcısına (varsayılan Anthropic) istek gider. Varsayılan ayarda asistan kapalıdır ve bu istisna oluşmaz.
+- **Açıklama asistanı (Revizyon 6, isteğe bağlı):** `src/ardds/assistant/` ve `app/assistant_panel.py`. Sıralama motorunu çağırmaz ve değiştirmez; ekrandaki `rank()`/`explain()` çıktısının dondurulmuş kopyasını okur. Kural tabanlı klinik uyarılar modelsiz çalışır. Tanı, test ve tedavi soruları modele gönderilmeden yerelde reddedilir; getirilmemiş atıf ve tanımlayıcılar silinir; yüzde veya olasılık ifadesi içeren yanıt gösterilmez (kural 5). Kabul ölçütlerine (R1–R9) ve değerlendirme sonuçlarına girmez; gerçek bir modelle doğrulanmamıştır.
 
 **Klasör yapısı (`/Users/bugra/Desktop/interdisciplinary/ARDDS`)**
 ```
@@ -318,8 +320,8 @@ eval_metrics.py evaluate(cases, ranker_fn) -> {"n","top1","top3","top5","mrr","c
 
 **Güvenlik ve gizlilik**
 - Gerçek hasta verisi kullanılmaz. Phenopacket Store yayımlanmış ve kimliksizleştirilmiş vakalardır; insan deneği içermez.
-- Uygulama oturum verisini yalnız bellekte (`st.session_state`) tutar. Diske, log'a veya ağa hasta bilgisi yazmaz. Log'lara yalnız süre ve sayılar yazılır.
-- Sır yoktur. İleride gerekirse ortam değişkeninden okunur, dosyaya yazılmaz.
+- Uygulama oturum verisini yalnız bellekte (`st.session_state`) tutar. Diske, log'a veya ağa hasta bilgisi yazmaz. Log'lara yalnız süre ve sayılar yazılır. Asistan açıksa sağlayıcıya yalnız HPO/OMIM kimlikleri, terim adları, motor çıktısı ve hekimin sorusu gider; yaş ve cinsiyet gönderilmez. Kimlik numarası veya e-posta içeren soru gönderilmez. Yerel ayar Google Gemini'nin ücretsiz katmanını kullanır (`gemini-3.5-flash-lite`, OpenAI uyumlu adres; Buğra'nın kararı, 2026-12-13); ücretsiz katmanda gönderilen içerik sağlayıcının ürün geliştirmesinde kullanılabilir, bu yüzden gerçek hasta verisi asla girilmez.
+- Varsayılan kurulumda sır yoktur. Asistan için API anahtarı yalnız ortam değişkeninden veya projede izlenmeyen yerel `.env` dosyasından okunur; `.env.example` boş şablondur. Anahtar sohbete, belgeye veya teslim paketine yazılmaz; `.env` teslim paketine girmez.
 - Regülasyon: ürün bir ders prototipidir, piyasaya sürülmez. Klinik kullanımda EU MDR Rule 11 kapsamında tıbbi cihaz sayılacağı, gerçek veride KVKK uygulanacağı raporda belirtilir.
 - "Research use only" etiketi her ekranda bulunur (§2 kural 6).
 
@@ -446,6 +448,7 @@ Rapor şu cümleyle biter: "Onay gelmeden bir sonraki milestone'a geçmeyeceğim
 | RK11 | Sürüm kontrolü ve yedek olmadığından hatalı değişiklik geri alınamaz | Silme, baştan yazma ve toplu değişiklikten önce onay (§1); `WORKLOG.md` değişen dosya listeleri; kartlar küçük tutulur. Yedeksiz çalışmayı Buğra bilerek seçti (2026-12-12) |
 | RK12 | Bilgisayar arızası veya dosya kaybında her şey kaybolabilir | Proje yedeği alınmaz (Buğra kararı). Kalan önlem: `M5-08` teslim paketini (`deliverables/`) oluşturur; Buğra teslimi ders sistemine yükler. Time Machine açıksa macOS yedeği kendiliğinden devam eder |
 | RK13 | Ajanlar arası devirde bilgi kaybı | `HANDOFF.md`, kart notları, `WORKLOG.md` kaydı; bir oturumda bir kart |
+| RK14 | Açıklama asistanı yanlış veya kaynaksız metin üretir; hekim LLM metnini kanıt sanar | Varsayılanda kapalı; motoru değiştiremez; kaynak numarası zorunlu, getirilmemiş atıf silinir; tanı/test/tedavi soruları yerelde reddedilir; yüzde/olasılık yanıtı engellenir; panelde "AI metni hatalı olabilir" uyarısı. Gerçek modelle değerlendirilmedi; raporda sınırlılık olarak yazılır (Revizyon 6) |
 
 **Açık sorular**
 
@@ -461,6 +464,17 @@ Rapor şu cümleyle biter: "Onay gelmeden bir sonraki milestone'a geçmeyeceğim
 ## 8. Değişiklik kaydı
 
 En yeni üstte. Geliştirme ajanı bu bölümü ve `HANDOFF.md`'yi okumadan işe başlamaz.
+
+### Revizyon 6 · 2026-12-13 · Buğra'nın kararı, Claude işledi
+- **Ne değişti:**
+  - Ekip arkadaşı Begüm Sude Bölükbaş'ın kendi kopyasında yaptığı değişiklikler Buğra'nın onayıyla projeye alındı (`WORKLOG.md` → EXT-BEGUM). Arayüz yeniden tasarlandı (U7–U8; §3A'daki Revizyon 6 eklemeleri).
+  - İsteğe bağlı açıklama asistanı eklendi (§4). Varsayılanda kapalıdır; kapalıyken uygulama Revizyon 5 ile aynı ağ ve gizlilik davranışındadır. §3'teki "serbest metin NLP/LLM çıkış dışı" kuralının sınırlı istisnasıdır: bulgu girişi ve sıralama LLM kullanmaz.
+  - Ödev 2'nin seçtiği C2 konsepti değişmedi. Asistan, C3'teki LLM'den farklı olarak sıralama yapmaz, yalnız mevcut sonucu açıklar. Ödev 2 BOM'undaki "LLM / NLP API: 0 TL" satırı varsayılan kurulum için geçerlidir; asistan açılırsa API ücreti doğar ve açmadan önce Buğra'ya aylık maliyet sorulur.
+  - Yeni risk RK14. Test sayısı 102 (65 + 37 asistan testi). Rapor (`s1_4.md`, `s5_6.md`, `s7_11.md`), `reports/verification.md`, kullanım kılavuzu ve terimler sözlüğü güncellendi.
+  - Begüm'ün kopyasındaki `.gitignore` dosyası, anahtarların paylaşılmasını önlemek için korundu. Bu klasörde sürüm kontrolü kullanılmaz (§1 değişmedi).
+- **Neden:** Buğra'nın kararları: "Evet, aktar" ve "Evet, Revizyon 6".
+- **Etkilenen kartlar:** `M5-05` (Bölüm 9'a Begüm'ün katkısı yazılmalı), `M5-06` (Şekil 2–4 Begüm'ün arayüzüyle yeniden çekilmeli; asistan kapalıyken), `M5-07` (savunmada "LLM var mı?" sorusu: sıralama LLM'siz, asistan isteğe bağlı ve kapalı), `M5-08` (`.env` teslim paketine girmez).
+- **Onay:** Buğra, 2026-12-13.
 
 ### Revizyon 5 · 2026-12-12 · Buğra'nın kararı, Claude işledi
 - **Ne değişti:**

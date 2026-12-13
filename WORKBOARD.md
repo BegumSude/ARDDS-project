@@ -2,7 +2,7 @@
 
 **Sıradaki görev** · `M5-05` · Final taslak ve yazar bilgisi onayını al.
 
-**Son plan değişikliği** · `PLAN-R5` (2026-12-12): arayüz sadeleştirildi, Türkçe sık bulgu yardımı, yeni kılavuz ve terimler sözlüğü. Önceki: `PLAN-R4` (R3 FAIL, beraberlik uyarısı). Ayrıntı `PLAN.md` §8.
+**Son plan değişikliği** · `PLAN-R6` (2026-12-13): Begüm'ün arayüz tasarımı ve isteğe bağlı, varsayılanda kapalı açıklama asistanı alındı; 102 test. Önceki: `PLAN-R5` (arayüz sadeleştirme, Türkçe sık bulgu yardımı). Ayrıntı `PLAN.md` §8.
 
 **Son tamamlanan görev** · `M5-04` · Final rapor taslağı tamamlandı (`reports/final/s1_4.md`, `s5_6.md`, `s7_11.md`, 8 şekil, 13/13 kaynak metinde atıflı); `M5-05` onayı ve yazar bilgisi bekleniyor.
 
@@ -280,6 +280,7 @@
   - Buğra'ya `s1_4.md`, `s5_6.md` ve `s7_11.md` yollarını ve 5 satırlık özet ver. Yazar bilgisini sor (§7 Q5). Onaya kadar `Bekliyor`.
   - Onaydan sonra yer tutucuları kısmi düzenlemeyle doldur.
   - Revizyon 4 değişikliklerini de sun: R3 FAIL, beraberlik uyarısı, `disease_ic` formülü, 60 test (`PLAN.md` §8).
+  - Revizyon 6: Bölüm 9'a Begüm Sude Bölükbaş'ın katkısını (arayüz tasarımı, açıklama asistanı ve testleri) Buğra'nın vereceği bilgiyle yaz.
 - **M5-06**
   - `scripts/build_report.py` (python-docx).
   - İçerik: kapak, içindekiler, başlık stilleri, numaralı tablolar ve şekiller.
@@ -287,16 +288,18 @@
   - Kontrol: `grep -c "TODO\|TBD\|lorem\|AUTHORS —"` sonucu 0.
   - Kanıt: sayfa ve şekil sayısı.
   - Revizyon 5: Şekil 2–4 (`reports/final/fig/ui_*.png`, `evidence/screens/`) yeni iki sütunlu arayüzle yeniden çekilmeli; örnek vaka için kenar çubuğundaki "Load example case" kullanılabilir.
+  - Revizyon 6: ekran görüntüleri Begüm'ün arayüzüyle ve asistan kapalıyken (`ARDDS_AI_ENABLED` tanımsız) çekilir. **Yapıldı (2026-12-13):** Şekil 2–4 yeniden çekildi (`reports/final/fig/ui_*.png`, `evidence/screens/`); Şekil 4 iki görünümün yan yana birleşimidir (kaynakları `evidence/screens/ui_results_collapsed.png`, `ui_results_expanded.png`). Alt yazılar `s1_4.md`'de güncellendi.
 - **M5-07**
   - `scripts/build_slides.py` (python-pptx) → `reports/final/Team03_Final_Presentation.pptx`.
   - 10–12 slayt: problem, gerçek ihtiyaç, gereksinimler, mimari, yöntem, sızıntı, sonuçlar, demo, güvenlik, sınırlılıklar, sonuç.
   - `reports/final/defense_QA.md`: en az 12 soru ve cevap.
   - `reports/final/demo_script.md`: 3 dakikalık demo, M4-02 vakalarından biriyle.
+  - Revizyon 6: savunma sorularına "Projede LLM var mı?" ekle. Cevap: sıralama bilgi tabanlı C2 (LLM yok); açıklama asistanı isteğe bağlı, varsayılanda kapalı, motoru değiştiremez. Karar matrisi (Ödev 2): C3 2,85 ile son.
 - **M5-08**
   - `scripts/check_numbers.py`: rapor metnindeki sayıları `reports/*.json` içinde arar, eşleşmeyenleri listeler.
   - `deliverables/` içeriği:
     - PDF, docx, pptx
-    - `ARDDS_source.zip`: kaynak kod; `.venv`, `data/` ve `deliverables/` hariç
+    - `ARDDS_source.zip`: kaynak kod; `.venv`, `data/`, `deliverables/` ve `.env` hariç (Revizyon 6)
     - README
   - Revizyon 4: sayı kontrolü `reports/r3_robustness.json` ve güncel `reports/ablation_dev.json` dosyalarını da kapsar; R3 kararı FAIL.
 - **M5-09**

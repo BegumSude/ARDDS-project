@@ -37,7 +37,7 @@ class AssistantReply:
 
 
 class AssistantService:
-    def __init__(self, provider: LLMProvider | None, kb: KnowledgeBase, max_tokens: int = 900) -> None:
+    def __init__(self, provider: LLMProvider | None, kb: KnowledgeBase, max_tokens: int = 2000) -> None:
         self._provider = provider
         self._kb = kb
         self._max_tokens = max_tokens

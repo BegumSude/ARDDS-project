@@ -5,7 +5,7 @@ Bu not, projeye katılan her geliştirme ajanı (Claude, Antigravity veya başka
 ## Başlarken okuma sırası
 
 1. `AGENTS.md`: yetki, kapsam, geri alınamaz işlem ve teslim kuralları.
-2. `PLAN.md` §8 **Değişiklik kaydı**. Son revizyon: **Revizyon 5 · 2026-12-12**.
+2. `PLAN.md` §8 **Değişiklik kaydı**. Son revizyon: **Revizyon 6 · 2026-12-13**.
 3. Bu dosyadaki "Revizyon N'nin koda etkisi" bölümleri, en yeniden başlayarak.
 4. `WORKBOARD.md` başındaki **Sıradaki görev**, o kartın satırı ve kart notu.
 5. Gerekirse `WORKLOG.md` içinde yalnız ilgili kartın kaydı.
@@ -37,7 +37,15 @@ Bu not, projeye katılan her geliştirme ajanı (Claude, Antigravity veya başka
 - Son tamamlanan kart: `M5-04` (final rapor taslağı). Ardından `PLAN-R4` (teslim öncesi inceleme düzeltmeleri) ve `PLAN-R5` (arayüz sadeleştirme) işlendi.
 - Sıradaki kart: `M5-05` (taslak ve yazar bilgisi onayı, Buğra'dan).
 - Son yedek: yok. Yedek alınmaz (PLAN Revizyon 3); her silme, baştan yazma ve toplu değişiklik için Buğra'ya sor.
-- Proje kökü: `/Users/bugra/Desktop/interdisciplinary/ARDDS`. Paket `src/ardds/`, arayüz `app/streamlit_app.py`, betikler `scripts/`, sonuçlar `reports/`, rapor bölümleri `reports/final/`. `pytest -q` → 65 passed.
+- Proje kökü: `/Users/bugra/Desktop/interdisciplinary/ARDDS`. Paket `src/ardds/`, arayüz `app/streamlit_app.py`, betikler `scripts/`, sonuçlar `reports/`, rapor bölümleri `reports/final/`. `pytest -q` → 102 passed (2026-12-13, Begüm'ün değişiklikleri alındıktan sonra).
+
+## Revizyon 6'nın koda etkisi (2026-12-13)
+- Begüm Sude Bölükbaş'ın arayüz tasarımı alındı (`app/streamlit_app.py`, `app/styles.css`, `.streamlit/config.toml`): numaralı üç panel, kenar çubuğunda hasta bilgileri/örnek vaka/kırmızı bayraklar, aday kartında görünür "Sıralama gerekçesi" ve önizleme. Ayrıntı: `WORKLOG.md` → EXT-BEGUM, PLAN-R6.
+- İsteğe bağlı açıklama asistanı: `src/ardds/assistant/`, `app/assistant_panel.py`. `ARDDS_AI_ENABLED` tanımsızken görünmez ve dış istek yapmaz. Anahtar yalnız yerel `.env`'den okunur; `.env` teslim paketine girmez (`M5-08`). Açmadan önce Buğra'ya aylık maliyet sorulur.
+- Yerel `.env` Gemini ücretsiz katmanına göre hazır (`gemini-3.5-flash-lite`, OpenAI uyumlu adres), anahtarı Buğra girdi ve bağlantı 2026-12-13'te doğrulandı (`WORKLOG.md` → EXT-LLM). `.env` teslim paketine girmez. Anthropic bağlantısı güncel model kurallarına uyduruldu.
+- Testler: `tests/conftest.py` her testte asistanı kapatır ve `.env`'i yok sayar. `tests/test_assistant_app.py` yerel bir sahte sunucu (127.0.0.1) kullanır; gerçek sağlayıcıya istek gitmez.
+- Asistan açıkken arayüz üç sütuna geçer; 1440 piksel genişlikte durum düğmeleri sıkışıyor (ör. "Prese nt"). Şekil 2–4 asistan kapalıyken yeniden çekildi (2026-12-13).
+- Plan, rapor (`s1_4.md` §4.4 yeni, `s5_6.md`, `s7_11.md`), `reports/verification.md`, kılavuz ve sözlük güncellendi.
 
 ## Revizyon 5'in koda etkisi (2026-12-12)
 

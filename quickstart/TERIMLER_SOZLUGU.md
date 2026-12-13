@@ -17,27 +17,31 @@ Bu dosya ARDDS ekranında, raporda ve sunumda geçen İngilizce ifadelerin ve te
 | --- | --- | --- |
 | Not a diagnosis · Research use only | Tanı koymaz · Yalnız araştırma amaçlıdır | Kalıcı güvenlik uyarısı |
 | Rare Disease Differential Support | Nadir hastalık ayırıcı tanı desteği | Uygulamanın amacı |
+| Clinical decision support · Research prototype | Klinik karar destek · Araştırma prototipi | Başlık üstündeki etiket |
+| Patient information | Hasta bilgileri | Kenar çubuğunda yaş ve cinsiyet; sıralamada kullanılmaz |
 | Quick start · Load example case | Hızlı başlangıç · Örnek vakayı yükle | Hazır bir profil doldurur |
 | Red-Flag Checklist | Kırmızı bayrak kontrol listesi | Nadir hastalık şüphesi uyandıran 6 madde; yalnız not |
 | Add clinical findings | Klinik bulgu ekle | Bölüm 1 |
-| Search clinical finding | Klinik bulgu ara | Arama kutusu |
+| Clinical finding | Klinik bulgu | Arama kutusu |
 | Suggested HPO terms | Önerilen HPO terimleri | Aramaya uyan terimler |
 | From the common findings list | Sık bulgular listesinden | Türkçe aramayla eşleşen sık bulgular |
 | Other HPO suggestions | Diğer HPO önerileri | Türkçe aramada kapalı duran İngilizce öneriler |
 | matched synonym | eşleşen eşanlamlı | Terim adıyla değil eşanlamlısıyla eşleşti |
-| Or pick from common findings | Ya da sık bulgulardan seçin | Açılır sık bulgular listesi |
+| Pick from common findings | Sık bulgulardan seçin | "ya da" çizgisinin altındaki açılır sık bulgular listesi |
 | Add / Added | Ekle / Eklendi | Profile ekle düğmesi |
-| Patient context (optional, not used in ranking) | Hasta bilgisi (isteğe bağlı, sıralamada kullanılmaz) | Yaş ve cinsiyet |
 | Age / Sex | Yaş / Cinsiyet | Yalnız bağlam bilgisi |
 | Patient findings | Hastanın bulguları | Bölüm 2, profil |
 | Clear profile | Profili temizle | Bütün bulguları siler |
 | ✕ (Remove) | Kaldır | Bulguyu profilden çıkarır |
-| Candidate diseases (differential support) | Aday hastalıklar (ayırıcı destek) | Bölüm 3 |
+| Candidate diseases | Aday hastalıklar | Bölüm 3 |
 | Insufficient phenotype evidence | Yetersiz fenotip kanıtı | 2'den az "var" bulgu; sıralama yapılmaz |
 | A disease not listed is not excluded. | Listede olmayan bir hastalık dışlanmış sayılmaz. | Güvenlik notu |
 | Up to N diseases share the same match level… | En çok N hastalık aynı eşleşme düzeyinde… | Aynı skor (beraberlik) uyarısı |
 | shared level with N diseases | N hastalıkla aynı düzeyde | Kart başlığındaki beraberlik etiketi |
-| N of your findings match · N conflicting | Bulgularınızdan N tanesi eşleşiyor · N çelişen | Kart özeti |
+| N matched · N conflicting · N not recorded | N eşleşen · N çelişen · N kaydedilmemiş | Kart altındaki sayılar |
+| Why this rank: | Sıralama gerekçesi: | Kartın neden bu sırada olduğunu anlatan kısa cümle |
+| Expected, not recorded | Beklenen, kaydedilmemiş | Önizlemedeki kaydedilmemiş bulgular |
+| +N more in full evidence | +N tane daha, tüm kanıtlarda | Kalan maddeler kart açılınca görünür |
 | Matched findings | Eşleşen bulgular | Hastada olup hastalıkta da kayıtlı olanlar |
 | Conflicting findings | Çelişen bulgular | Hasta ile hastalık kaydının uyuşmadığı bulgular |
 | Annotated findings not recorded | Kaydedilmemiş hastalık bulguları | Hastalıkta kayıtlı ama profilde olmayan bulgular |
@@ -46,16 +50,25 @@ Bu dosya ARDDS ekranında, raporda ve sunumda geçen İngilizce ifadelerin ve te
 | Test guidance: no verified test recommendation | Test rehberliği: doğrulanmış test önerisi yoktur | Sabit güvenlik notu |
 | What do the labels mean? | Etiketler ne anlama geliyor? | Etiket açıklamaları |
 | new / ↑N / ↓N | yeni / N sıra yükseldi / N sıra düştü | Sıra değişim işaretleri |
+| Data provenance | Veri kaynağı | Alt bilgideki sürüm ve SHA-256 satırı |
+| AI assistant / Hide assistant | AI asistan / Asistanı gizle | İsteğe bağlı asistan panelini açar/kapatır (yalnız asistan etkinse) |
+| Clinical assistant · Connected / Not connected | Klinik asistan · Bağlı / Bağlı değil | Asistan paneli; model bağlı mı |
+| Clinical alerts (rule-based) · Attention / Caution / Note | Klinik uyarılar (kural tabanlı) · Dikkat / Uyarı / Not | Modelsiz, sabit kurallarla üretilen uyarılar ve düzeyleri |
+| Explain alerts with AI | Uyarıları AI ile açıkla | Uyarıları modele sade metin olarak yazdırır |
+| Ask about this session · Suggested questions | Bu oturum hakkında sorun · Önerilen sorular | Asistan sohbeti |
+| Sources (N) | Kaynaklar (N) | Asistan yanıtının dayandığı numaralı kaynaklar |
+| ARDDS safety rule | ARDDS güvenlik kuralı | Tanı/test/tedavi sorusu modele gönderilmeden reddedildi |
+| Clear conversation | Sohbeti temizle | Asistan sohbetini siler |
 
 ## 2. Bulgu durumları ve kart etiketleri
 
 | İfade | Türkçe | Açıklama |
 | --- | --- | --- |
-| present (✅) | var, mevcut | Hastada gözlendi. Sıralamada kullanılır |
-| absent (❌) | yok | Bakıldı, bulunmadı. Bu bulguya sahip adaylarda çelişki olarak görünür |
-| unknown (❓) | bilinmiyor | Bakılmadı veya emin değil. Asla çelişki sayılmaz |
-| exact match (`exact`) | birebir eşleşme | Hastanın terimi hastalık terimiyle aynı |
-| related term (`broader`) | ilişkili terim | Terimler HPO hiyerarşisinde üst/alt ilişkili |
+| present (Present / Var) | var, mevcut | Hastada gözlendi. Sıralamada kullanılır |
+| absent (Absent / Yok) | yok | Bakıldı, bulunmadı. Bu bulguya sahip adaylarda çelişki olarak görünür |
+| unknown (Unknown / Bilinmiyor) | bilinmiyor | Bakılmadı veya emin değil. Asla çelişki sayılmaz |
+| exact match (`exact`, etiket: exact / birebir) | birebir eşleşme | Hastanın terimi hastalık terimiyle aynı |
+| related term (`broader`, etiket: related / ilişkili) | ilişkili terim | Terimler HPO hiyerarşisinde üst/alt ilişkili |
 | `patient_absent` | hastada yok | Hasta için "yok" işaretlendi ama hastalıkta genellikle bulunur |
 | `disease_negated` | hastalıkta dışlanmış | Hastada var ama hastalık kaydında bu bulgunun olmadığı yazıyor |
 | tie / shared level | beraberlik / aynı düzey | Birden çok hastalığın skoru tam olarak aynı |
@@ -76,6 +89,12 @@ Bu dosya ARDDS ekranında, raporda ve sunumda geçen İngilizce ifadelerin ve te
 | annotation (HPOA, `phenotype.hpoa`) | anotasyon | Bir hastalıkta hangi bulguların görüldüğü kaydı |
 | frequency | sıklık | Bulgunun hastalıkta görülme oranı |
 | IC (Information Content) | bilgi içeriği | Bulgunun ne kadar özgül olduğu: nadir bulgu = yüksek IC. IC = −ln(n/N) |
+| knowledge-based AI | bilgi tabanlı yapay zekâ | Uzmanların hazırladığı bilgiyle (burada HPO ontolojisi ve anotasyonlar) çıkarım yapan yapay zekâ; ARDDS'nin sıralaması böyledir |
+| LLM (large language model) | büyük dil modeli | Metin üreten yapay zekâ modeli. ARDDS'de yalnız isteğe bağlı, varsayılanda kapalı asistanda kullanılır; sıralamada kullanılmaz |
+| API key | API anahtarı | LLM sağlayıcısına bağlanmak için gizli anahtar; yalnız yerel `.env` dosyasında durur, paylaşılmaz |
+| `.env` / `.env.example` | yerel ayar dosyası / boş şablonu | Asistan ayarları ve anahtar; `.env` teslim paketine girmez |
+| rule-based alert | kural tabanlı uyarı | Modelsiz, sabit kurallarla motor çıktısından üretilen uyarı |
+| grounding / citation `[S1]` | kaynağa dayandırma / atıf | Asistan yanıtındaki her ifadenin numaralı kaynağa bağlanması; getirilmemiş atıf silinir |
 | C2 | C2 yöntemi | ARDDS'nin sıralama yöntemi: ata yayılımlı, IC ağırlıklı eşleştirme |
 | C1 (Jaccard) | C1 karşılaştırma yöntemi | Ham terimlerin basit örtüşmesi; yalnız taban çizgisi |
 | propagation | yayılım | Hastanın terimlerine üst terimlerinin de eklenmesi |

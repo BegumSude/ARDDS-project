@@ -102,9 +102,9 @@ def load_ai_config(env: Mapping[str, str] | None = None, dotenv_path: Path | Non
     except ValueError:
         timeout_s = 45.0
     try:
-        max_tokens = int(merged.get("ARDDS_LLM_MAX_TOKENS", "900"))
+        max_tokens = int(merged.get("ARDDS_LLM_MAX_TOKENS", "2000"))
     except ValueError:
-        max_tokens = 900
+        max_tokens = 2000
 
     pp = merged.get("ARDDS_PHENOPACKET_SUMMARY")
     return AIConfig(

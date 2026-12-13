@@ -34,6 +34,81 @@
 
 ## Kayıtlar
 
+### EXT-LLM · 2026-12-13
+- **Ne ve neden** · (Claude, uygulayıcı) Buğra'nın isteği: "uygulamaya llm api ekleyelim", ardından "gemini 2.5 flash … ücretsiz". Asistan kodu Begüm'den hazır geldi; bağlantı ayarlandı.
+- **Nasıl** · (1) Anthropic bağlantısı güncel model kurallarına uyduruldu: `temperature` kaldırıldı (Claude Sonnet 5.5 varsayılan dışı örnekleme değerini 400 ile reddeder), `output_config.effort = low`, desteklenen modellerde sunucu tarafı yedek model (`fallbacks: "default"`), reddetme ve token sınırı için ayrı hata mesajı. Varsayılan token sınırı 900 → 2000 (düşünme + yanıt). (2) Gemini 2.5 Flash kullanımdan kalktı (Google: en erken kapanış 2026-12-01, istekler `gemini-3.5-flash-lite`'a yönlendirilir; kaynak aistudio.google.com/docs/deprecations). Yerel `.env` OpenAI uyumlu Gemini adresiyle (`https://generativelanguage.googleapis.com/v1beta/openai`) ve `gemini-3.5-flash-lite` ile anahtarsız oluşturuldu; anahtarı Buğra kendisi girer. Ücretsiz katman: girdi/çıktı ücretsiz, içerik Google ürünlerini geliştirmede kullanılabilir (kaynak aistudio.google.com/docs/pricing).
+- **Değişen dosyalar** ·
+  ~ src/ardds/assistant/providers.py
+  ~ src/ardds/assistant/config.py
+  ~ src/ardds/assistant/service.py
+  ~ .env.example
+  + .env (anahtarsız; teslim paketine girmez)
+  ~ PLAN.md (§4 gizlilik satırı)
+  ~ reports/final/s1_4.md (§4.4)
+  ~ reports/final/s7_11.md (§7.2 gizlilik)
+  ~ quickstart/ARAYUZ_KULLANIM_KILAVUZU.md (§8 kurulum)
+  ~ HANDOFF.md
+  ~ WORKLOG.md
+- **Doğrulama** · `.venv/bin/python -m pytest -q` → `102 passed`. `.env` okunuyor: sağlayıcı openai, model gemini-3.5-flash-lite, durum `missing_key`. Buğra anahtarı `.env`'e kendisi girdi (2026-12-13); kısa test isteği → "Bağlantı çalışıyor." Uygulamada (Türkçe, örnek vaka) "1. aday neden ilk sırada?" → Türkçe yanıt, `[S1, S3]` atıfları, "Kaynaklar (2)", yüzde/olasılık yok; panel durumu "Bağlı · openai". Dil kalitesi orta (bazı yapay ifadeler).
+- **Sonraki ajana** · Asistan açıkken durum düğmeleri sıkışıyor (HANDOFF). Sohbette görünen ilk anahtarın silinmesi Buğra'ya önerildi.
+
+### M5-06 (Şekil 2–4) · 2026-12-13
+- **Ne ve neden** · (Claude, uygulayıcı) Buğra'nın kararı "Evet, şekilleri çek": rapordaki arayüz şekilleri Revizyon 6 arayüzüyle yeniden çekildi. `M5-06`'nın Word/PDF kısmı yapılmadı; kart `Bekliyor` kalır.
+- **Nasıl** · Asistan kapalı (`ARDDS_AI_ENABLED` tanımsız, `.env` yok sayıldı) ayrı bir Streamlit sunucusu (port 8504) ve görünmez Chrome, 1440 piksel genişlik. Şekil 2: tek "var" bulgu (Seizure) ile çekimser ekran. Şekil 3: örnek vaka, "hypotonia" önerileri, 2 kırmızı bayrak işaretli. Şekil 4: örnek vakaya "Delayed speech and language development" eklenince #3 `new`, #4 `↓1`; solda kapalı kartlar, sağda açık #1 (GLB1 gen paneli) yan yana birleştirildi. Sunucu ve Chrome işlem kimliğiyle kapatıldı. Çekim betiği proje dışında (geçici klasör) kaldı.
+- **Değişen dosyalar** ·
+  ~ reports/final/fig/ui_abstain.png
+  ~ reports/final/fig/ui_input.png
+  ~ reports/final/fig/ui_results.png
+  ~ evidence/screens/ui_abstain.png
+  ~ evidence/screens/ui_input.png
+  ~ evidence/screens/ui_results.png
+  + evidence/screens/ui_results_collapsed.png
+  + evidence/screens/ui_results_expanded.png
+  ~ reports/final/s1_4.md (Şekil 2–4 alt yazıları, çekim cümlesi)
+  ~ WORKBOARD.md
+  ~ HANDOFF.md
+  ~ WORKLOG.md
+- **Doğrulama** · Üç görüntü açılıp kontrol edildi: Şekil 2'de "Insufficient phenotype evidence" ve "1 of 2 present findings"; Şekil 3'te 3 var/1 yok ve "2 / 6" kırmızı bayrak; Şekil 4'te #1 OMIM:230650, `new` ve `↓1` etiketleri, GLB1. Kod değişmedi.
+- **Sonraki ajana** · `M5-05` (yazar bilgisi, Bölüm 9'a Begüm'ün katkısı), sonra `M5-06`'nın Word/PDF kısmı.
+
+### PLAN-R6 · 2026-12-13
+- **Ne ve neden** · (Claude, plan editörü ve uygulayıcı) Buğra'nın kararı "Evet, Revizyon 6": Begüm'ün değişiklikleri (EXT-BEGUM) plana, rapora ve kılavuzlara işlendi.
+- **Nasıl** · PLAN'a Revizyon 6 kaydı, §3 çıkış dışı istisnası, U7 eklemeleri, §4 ağ sınırı istisnası, asistan tanımı, gizlilik ve sır kuralları, RK14. Raporda §4.4 (isteğe bağlı asistan) eklendi; mimari ve gizlilik cümleleri "varsayılan ayarda sıfır dış istek" olarak düzeltildi; tehlike tablosuna LLM satırı, sınırlılıklara madde 7, risk kaydına RK14; test sayısı 102; AI-Use Disclosure'a Revizyon 5–6. Kılavuz yeni ekrana göre yeniden yazıldı (Buğra'nın onayıyla) ve asistan bölümü eklendi; sözlüğe yeni ekran ifadeleri ve LLM terimleri eklendi. Kod değişmedi.
+- **Değişen dosyalar** ·
+  ~ PLAN.md
+  ~ WORKBOARD.md
+  ~ HANDOFF.md
+  ~ WORKLOG.md
+  ~ reports/final/s1_4.md
+  ~ reports/final/s5_6.md
+  ~ reports/final/s7_11.md
+  ~ reports/verification.md
+  ~ quickstart/ARAYUZ_KULLANIM_KILAVUZU.md (baştan yazıldı)
+  ~ quickstart/TERIMLER_SOZLUGU.md
+  ~ reports/final/outline.md
+- **Doğrulama** · `.venv/bin/python -m pytest -q` → `102 passed`. Config hash `360d2c85…` aynı. Kılavuzdaki ekran adları 8502 (asistan kapalı) ve 8503 (asistan açık, anahtarsız) sunucularında kontrol edildi; 8503 sunucusu kapatıldı. Asistan gerçek modelle denenmedi. Şekil 2–4 yeniden çekilmedi.
+- **Sonraki ajana** · `M5-05`: Bölüm 9'a Begüm'ün katkısı. `M5-06`: Şekil 2–4 asistan kapalıyken yeniden çekilmeli.
+
+### EXT-BEGUM · 2026-12-13
+- **Ne ve neden** · (Claude, uygulayıcı) Begüm Sude Bölükbaş'ın kendi kopyasında yaptığı değişiklikler Buğra'nın onayıyla ("Evet, aktar") projeye alındı. Begüm'ün başlangıç noktası Revizyon 5 arayüzüydü; `PLAN.md`, rapor ve pano dosyalarına dokunmamıştı.
+- **Nasıl** · (1) Arayüz yeniden tasarlandı: yaş, cinsiyet ve kırmızı bayraklar kenar çubuğunda; aday kartında "Sıralama gerekçesi" ve eşleşen/çelişen sayıları; yerel CSS teması. (2) İsteğe bağlı yapay zekâ asistanı (`ARDDS_AI_ENABLED`, varsayılan kapalı). Kapalıyken uygulama dışarıya istek yapmaz. Açıkken yalnız HPO/OMIM kimlikleri, terim adları ve motor çıktısı gönderilir; sıralama motoru değişmedi. Begüm'ün `app/streamlit_app_old.py` dosyası alınmadı, çünkü Revizyon 5 arayüzünün birebir kopyasıydı.
+- **Değişen dosyalar** ·
+  ~ app/streamlit_app.py (Begüm'ün sürümüyle değiştirildi)
+  ~ README.md (asistan bölümü eklendi)
+  + app/assistant_panel.py
+  + app/styles.css
+  + .streamlit/config.toml
+  + src/ardds/assistant/ (__init__, alerts, config, context, guard, knowledge, prompts, providers, service)
+  + tests/conftest.py
+  + tests/test_assistant.py
+  + tests/test_assistant_app.py
+  + .env.example
+  + .gitignore
+  ~ HANDOFF.md
+  ~ WORKLOG.md
+- **Doğrulama** · `.venv/bin/python -m pytest -q` → `102 passed`. Config hash `360d2c85…` aynı. Uygulama tarayıcıda açıldı (asistan kapalı): örnek vaka → #1 GM1-gangliosidosis type III. Asistan gerçek bir sağlayıcıyla denenmedi, çünkü anahtar yok.
+- **Açık iş** · Plan ve rapor henüz güncellenmedi (öneri: Revizyon 6). A2 BOM'daki "LLM kullanılmıyor, 0 TL" ifadesi, `reports/verification.md`'deki dış istek iddiası, rapordaki 65 test sayısı ve s7_11'deki sınırlılıklar bu değişikliğe göre düzeltilmeli. Şekil 2–4 yeni arayüzle yeniden çekilmeli. `quickstart/ARAYUZ_KULLANIM_KILAVUZU.md` yeni düzeni anlatmıyor.
+
 ### PLAN-R5 · 2026-12-12
 - **Ne ve neden** · (Claude, plan editörü ve uygulayıcı) Buğra'nın isteğiyle arayüz sadeleştirildi, kullanım kılavuzu güncellendi ve terimler sözlüğü eklendi.
 - **Nasıl** · İki sütunlu düzen; arama kutusu ekledikten sonra temizlenir; Türkçe arama yalnız 44 sık bulguyu tanır (`ardds.common_findings`), eşleşince İngilizce HPO önerileri kapalı kutuya alınır; "Load example case" dev bölmesindeki GM1 örneğini yükler; durumlar yatay radyo düğmeleri; aday kartında özet ve sade dilde açıklama. Arama motoru, sıralama ve değerlendirme değişmedi.

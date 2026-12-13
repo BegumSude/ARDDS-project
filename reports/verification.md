@@ -14,4 +14,6 @@
 
 **Summary:** 7 PASS, 2 FAIL. R1: 58.0% exact Top-3 / 75.0% including parent/child near hits on paraphrased clinician phrases without NLP/LLM. R3: locked test CIs overlap with C1, and dev (14.75%) and full-corpus (16.23%) nervous-system disjoint estimates are below 20% (`reports/r3_robustness.md`). Revizyon 4 (2026-12-12): R3 verdict changed from PARTIAL to FAIL after the pre-submission review.
 
-**Test suite:** `.venv/bin/python -m pytest -q` → `65 passed in 9.16s` (Revizyon 5, 2026-12-12; önceki: 60, ilk sürüm: 57)
+**Test suite:** `.venv/bin/python -m pytest -q` → `102 passed in 14.93s` (Revizyon 6, 2026-12-13: 65 çekirdek + 37 isteğe bağlı asistan testi; önceki: 65, 60, ilk sürüm: 57)
+
+**Revizyon 6 notu:** İsteğe bağlı açıklama asistanı (`src/ardds/assistant/`) R1–R9 kapsamında değildir ve yukarıdaki ölçümleri değiştirmez; sıralama motoru ve `config/ranker.json` (sha256 `360d2c85…`) aynıdır. Asistan varsayılanda kapalıdır; kapalıyken dış ağ isteği yoktur. Açıkken R8 kuralı asistan yanıtlarına da uygulanır (`%`/olasılık içeren yanıt gösterilmez; `tests/test_assistant.py`). Gerçek bir LLM ile değerlendirme yapılmadı.

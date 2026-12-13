@@ -16,6 +16,9 @@ from typing import Protocol, Sequence
 from ardds.assistant.config import AIConfig
 
 ANTHROPIC_VERSION = "2023-06-01"
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+# Models that accept the server-side `fallbacks: "default"` setting.
+FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5", "claude-fable-5-2", "claude-fable-5-1"}
 
 
 class ProviderError(RuntimeError):
@@ -63,18 +66,30 @@ class AnthropicProvider:
         self._timeout_s = timeout_s
 
     def complete(self, system: str, messages: Sequence[dict[str, str]], max_tokens: int) -> str:
+        # Current Claude models reject non-default sampling settings (temperature/top_p), and
+        # thinking is on by default; low effort keeps a short explanation fast and cheap.
+        # max_tokens covers thinking plus the visible answer.
         body = {
             "model": self.model,
             "max_tokens": max_tokens,
-            "temperature": 0,
+            "output_config": {"effort": "low"},
             "system": system,
             "messages": [{"role": m["role"], "content": m["content"]} for m in messages],
         }
         headers = {"x-api-key": self._api_key, "anthropic-version": ANTHROPIC_VERSION}
+        if self.model in FALLBACK_MODELS:
+            # If the model declines on safety grounds, the API re-runs the request on a fallback model.
+            headers["anthropic-beta"] = FALLBACK_BETA
+            body["fallbacks"] = "default"
         out = _post_json(f"{self._base_url}/v1/messages", headers, body, self._timeout_s)
+        stop = out.get("stop_reason")
+        if stop == "refusal":
+            raise ProviderError("The model declined to answer this request.")
         parts = [b.get("text", "") for b in out.get("content", []) if b.get("type") == "text"]
         text = "".join(parts).strip()
         if not text:
+            if stop == "max_tokens":
+                raise ProviderError("The answer hit the token limit before any text; raise ARDDS_LLM_MAX_TOKENS.")
             raise ProviderError("Model returned an empty answer.")
         return text
 
