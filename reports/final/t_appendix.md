@@ -13,7 +13,7 @@ The appendices support the main text. Appendix A is the user manual, Appendix B 
 1. `python3 -m venv .venv` — create a virtual environment.
 2. `.venv/bin/pip install -r requirements.txt` and `.venv/bin/pip install -e .` — install the libraries and the `ardds` package.
 3. `.venv/bin/python scripts/setup_data.py` — download the three HPO files and check their SHA-256 digests. The script stops if a digest does not match.
-4. Optional check: `.venv/bin/python -m pytest -q` should report `107 passed`.
+4. Optional check: `.venv/bin/python -m pytest -q` should report `108 passed`.
 5. Optional semantic search: `.venv/bin/pip install -r requirements-semantic.txt` and `.venv/bin/python scripts/setup_embeddings.py` (downloads the 419 MB BioLORD-2023 model and embeds all 44,994 term names once, about 2 minutes on an M1 Pro). Without this step the search works by word matching only.
 
 **A.2 Starting and stopping.** Run `./run.sh` and open **http://localhost:8501** in a browser. Stop the application with `Ctrl + C` in the terminal. Closing the browser tab or reloading the page clears the patient profile.
@@ -84,7 +84,7 @@ The **✕** button removes a finding. Tip: mark findings you checked and did not
 | `app/` | Streamlit interface (`streamlit_app.py`), stylesheet (`styles.css`), assistant panel (`assistant_panel.py`) |
 | `config/` | Frozen ranker configuration (`ranker.json`) and its SHA-256 digest (`ranker.sha256`) |
 | `scripts/` | Data set-up, evaluation, ablation, locked test run, robustness, R1 and R5 measurement, latency, figures, number check, report and slide builders |
-| `tests/` | 17 pytest files (107 tests) for every module and the interface |
+| `tests/` | 17 pytest files (108 tests) for every module and the interface |
 | `data/` | Downloaded HPO files, `VERSIONS.json`, `split.json`, cache (created by the set-up script) |
 | `reports/` | Result files of every test (Appendix D) and the final report sources |
 | `docs/` | UI checklist, heuristic evaluation, usability protocol and cases |

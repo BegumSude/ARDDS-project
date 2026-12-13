@@ -190,10 +190,12 @@ def load_semantic_index(onto: Ontology, cache: Path | None = None,
                         embedder: Embedder | None = None, backend: str | None = None) -> SemanticIndex | None:
     """Load the cached term embeddings and the query model; ``None`` if either is unavailable.
 
-    Backend: ``ARDDS_EMBED_BACKEND`` (``biolord`` or ``nomic``); by default BioLORD when its
+    Backend: ``ARDDS_EMBED_BACKEND`` (``biolord``, ``nomic`` or ``none``); by default BioLORD when its
     model and embeddings are present, otherwise nomic.
     """
     backend = backend or os.environ.get("ARDDS_EMBED_BACKEND")
+    if backend == "none":  # semantic search switched off: lexical search only
+        return None
     if backend is None and cache is None:
         backend = "biolord" if BIOLORD_CACHE.exists() and BIOLORD_DIR.exists() else "nomic"
     if backend == "biolord":

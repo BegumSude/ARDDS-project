@@ -35,7 +35,7 @@ Bu vaka geliştirme (dev) bölmesinden alınmıştır; kilitli test vakası değ
 
 Bulgu eklemenin üç yolu var:
 
-1. **İngilizce arama:** "Klinik bulgu" kutusuna bulguyu yaz (ör. `seizure`, `hypotonia`, `microcephaly`) ve **Enter**'a bas. En çok 10 HPO önerisi çıkar. Eşanlamlıyla eşleştiyse eşleşen metin yanında yazar. **Ekle** (**Add**) ile ekle.
+1. **İngilizce arama:** "Klinik bulgu" kutusuna bulguyu yaz (ör. `seizure`, `hypotonia`, `microcephaly`) ve **Enter**'a bas. En çok 10 HPO önerisi çıkar. Eşanlamlıyla eşleştiyse eşleşen metin yanında yazar. Anlamsal arama kuruluysa (`HOW_TO_RUN.md`, bölüm 2b), kelimesi tutmayan ama anlamca yakın terimler de gelir; bunların altında **"anlamca bulundu"** (**"found by meaning"**) yazar. Öneriyi her zaman sen onaylarsın. **Ekle** (**Add**) ile ekle.
 2. **Türkçe arama (sık bulgular):** Aynı kutuya Türkçe yaz (ör. `nöbet`, `hipotoni`, `kas güç`). 44 sık bulgudan eşleşenler **"Sık bulgular listesinden"** başlığıyla en üstte çıkar; Türkçe adın altında İngilizce karşılığı yazar. Türkçe karakter şart değil: `nobet` da çalışır. Bu durumda İngilizce HPO önerileri **"Diğer HPO önerileri (N)"** kutusunda kapalı durur.
 3. **Sık bulgular listesi:** Arama kutusunun altındaki "ya da" çizgisinden sonra gelen **"Sık bulgulardan seçin"** listesini aç, yazarak süz (ör. `nöb`), seç. Bulgu hemen eklenir ve liste sıfırlanır.
 

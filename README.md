@@ -26,7 +26,7 @@ Downloads `hp.obo`, `phenotype.hpoa`, and `genes_to_disease.txt` from HPO releas
 ```
 
 ## Optional: Semantic HPO Search (R1)
-Adds meaning-based term search next to word matching. It runs locally (no network at runtime) with the biomedical embedding model `FremyCompany/BioLORD-2023` (419 MB) through sentence-transformers; `--backend nomic` uses the general-purpose `nomic-embed-text-v1.5` through llama.cpp instead. Without these steps the app uses word matching only. R1 Top-3: 58.0% lexical, 66.0% nomic, 73.0% BioLORD (target 85%).
+Adds meaning-based term search next to word matching. It runs locally (no network at runtime) with the biomedical embedding model `FremyCompany/BioLORD-2023` (419 MB) through sentence-transformers; `--backend nomic` uses the general-purpose `nomic-embed-text-v1.5` through llama.cpp instead. Without these steps, or with `ARDDS_EMBED_BACKEND=none`, the app uses word matching only. R1 Top-3: 58.0% lexical, 66.0% nomic, 73.0% BioLORD (target 85%).
 
 ```bash
 .venv/bin/pip install -r requirements-semantic.txt

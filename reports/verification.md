@@ -14,7 +14,7 @@
 
 **Summary:** 7 PASS, 2 FAIL. R1: 73.0% Top-3 / 81.0% including parent/child near hits with hybrid search using the biomedical model BioLORD-2023 (local, reciprocal rank fusion k = 60, nothing fitted to the phrases, each model scored once; general-purpose nomic model 66.0% / 78.0%; lexical only 58.0% / 75.0%). The phrases had been inspected during the lexical error analysis and two models were compared on them, so the hybrid figures may be slightly optimistic. R3: locked test CIs overlap with C1, and dev (14.75%) and full-corpus (16.23%) nervous-system disjoint estimates are below 20% (`reports/r3_robustness.md`). Revizyon 4 (2026-12-12): R3 verdict changed from PARTIAL to FAIL after the pre-submission review.
 
-**Test suite:** `.venv/bin/python -m pytest -q` → `107 passed in 15.73s` (2026-12-13, anlamsal arama: +5 test; Revizyon 6: 65 çekirdek + 37 isteğe bağlı asistan testi = 102; önceki: 65, 60, ilk sürüm: 57)
+**Test suite:** `.venv/bin/python -m pytest -q` → `108 passed in 22.12s` (2026-12-13, anlamsal arama: +6 test; Revizyon 6: 65 çekirdek + 37 isteğe bağlı asistan testi = 102; önceki: 65, 60, ilk sürüm: 57)
 
 **Temiz kurulum (2026-12-13):** Son kodun `.venv`, `data/cache` ve `.env` olmadan alınmış kopyasında `python3.12 -m venv .venv`, `pip install -r requirements.txt`, `pip install -e .` → `pytest -q` `102 passed in 17.07s`; `./run.sh --server.headless true` ile uygulama açıldı, `/_stcore/health` → `ok`. (İlk temiz kurulum M4-04'te 57 testle yapılmıştı.)
 

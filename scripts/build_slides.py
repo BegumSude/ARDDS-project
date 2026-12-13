@@ -309,7 +309,7 @@ def s04_requirements(prs, n):
              "behavior and are checked by automated tests; R6, latency, passes by two orders of magnitude. "
              "Two fail and we report them openly: R1, term search reaches 73 percent Top-3 against an "
              "85 percent target, up from 58 percent after we added local biomedical semantic search, and R3, nervous-system recall, which we explain on the results slide. "
-             "107 automated tests pass.")
+             "108 automated tests pass.")
 
 
 def s05_architecture(prs, n):

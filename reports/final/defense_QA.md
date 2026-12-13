@@ -15,5 +15,5 @@
 13. **Privacy?** Runs locally, zero outbound requests by default, no patient data written to disk or logs. With the assistant on, only HPO/OMIM identifiers and the question are sent; no real patient data should be entered.
 14. **How fast is it?** p95 re-ranking 17.65 ms over 1,000 queries (target < 2,000 ms).
 15. **Why no usability study?** No clinicians within the schedule; we did a Nielsen heuristic review and prepared a protocol (3 vignettes, SUS target ≥ 70).
-16. **How reproducible are the numbers?** Pinned HPO release v2026-09-01 with hashes, frozen ranker hash, 107 automated tests (also on a clean install), and `scripts/check_numbers.py` checks the report's numbers against the result files.
+16. **How reproducible are the numbers?** Pinned HPO release v2026-09-01 with hashes, frozen ranker hash, 108 automated tests (also on a clean install), and `scripts/check_numbers.py` checks the report's numbers against the result files.
 17. **Who did what?** See report Section 9, Table 10.

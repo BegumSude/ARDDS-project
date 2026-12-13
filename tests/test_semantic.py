@@ -52,5 +52,9 @@ def test_exact_match_stays_first(onto):
     assert len(res) <= 10 and len({h["id"] for h in res}) == len(res)
 
 
+def test_backend_none_switches_off(onto):
+    assert load_semantic_index(onto, backend="none") is None
+
+
 def test_missing_cache_gives_none(onto, tmp_path):
     assert load_semantic_index(onto, cache=tmp_path / "missing.npz") is None
