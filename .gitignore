@@ -12,6 +12,9 @@ __pycache__/
 # Derived data cache (rebuilt automatically from data/phenotype.hpoa)
 data/cache/
 
+# Local embedding model (84 MB; fetched by scripts/setup_embeddings.py)
+data/models/
+
 # Secrets: copy .env.example to .env locally, never commit .env
 .env
 .env.*

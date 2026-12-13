@@ -22,7 +22,7 @@ from ardds.genes import Genes, load_genes
 from ardds.ontology import Ontology, load_ontology
 from ardds.profile import Profile
 from ardds.rank import load_config, rank
-from ardds.search import search_terms
+from ardds.semantic import SemanticIndex, hybrid_search, load_semantic_index
 from ardds.assistant.config import load_ai_config
 from ardds.assistant.context import build_case_context
 from ardds.assistant.knowledge import KnowledgeBase
@@ -143,6 +143,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "sug_caption": "Suggested HPO terms",
         "sug_more": "Other HPO suggestions ({n})",
         "syn_prefix": "matched synonym",
+        "sem_note": "found by meaning (local semantic search)",
         "btn_add": "Add",
         "btn_added": "Added",
         "or_divider": "or",
@@ -261,6 +262,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "sug_caption": "Önerilen HPO terimleri",
         "sug_more": "Diğer HPO önerileri ({n})",
         "syn_prefix": "eşleşen eşanlamlı",
+        "sem_note": "anlamca bulundu (yerel anlamsal arama)",
         "btn_add": "Ekle",
         "btn_added": "Eklendi",
         "or_divider": "ya da",
@@ -361,6 +363,12 @@ def load_resources() -> tuple[Ontology, Annotations, Genes, dict[str, Any], dict
     cfg = load_config(CFG_PATH)
     versions = json.loads((DATA_DIR / "VERSIONS.json").read_text(encoding="utf-8"))
     return onto, ann, genes, cfg, versions
+
+
+@st.cache_resource
+def load_semantic(_onto: Ontology) -> SemanticIndex | None:
+    """Optional local semantic search (R1); None -> lexical search only."""
+    return load_semantic_index(_onto)
 
 
 def _init_session_state() -> None:
@@ -642,7 +650,7 @@ def _render_search_card(onto: Ontology) -> None:
         )
 
         if query.strip():
-            suggestions = search_terms(onto, query, k=10)
+            suggestions = hybrid_search(onto, query, load_semantic(onto), k=10)
             # Common-list hits are shown only when the English HPO search did not already return them
             # (typically for Turkish queries such as "nöbet").
             hpo_ids = {onto.canon(s["id"]) for s in suggestions}
@@ -674,6 +682,8 @@ def _render_search_card(onto: Ontology) -> None:
                                 f'  \n<span class="ar-syn">{_esc(_t("syn_prefix"))}: '
                                 f'"{_esc(sug["matched_text"])}"</span>'
                                 if sug["kind"] == "synonym"
+                                else f'  \n<span class="ar-syn">{_esc(_t("sem_note"))}</span>'
+                                if sug["kind"] == "semantic"
                                 else ""
                             )
                             _suggestion_row(

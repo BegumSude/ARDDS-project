@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Evaluate HPO term search (R1) on reports/r1_gold.csv (M4-01 / M4-02)."""
+"""Evaluate HPO term search (R1) on reports/r1_gold.csv (M4-01 / M4-02).
+
+    .venv/bin/python scripts/eval_r1.py                 # lexical search -> reports/r1_result.json
+    .venv/bin/python scripts/eval_r1.py --mode hybrid   # lexical + local semantic search
+                                                        # -> reports/r1_result_hybrid.json
+"""
 
 from __future__ import annotations
 
+import argparse
 import csv
+import time
 import hashlib
 import json
 from collections import defaultdict
@@ -13,6 +20,7 @@ from typing import Any
 
 from ardds.ontology import load_ontology
 from ardds.search import normalize_text, search_terms
+from ardds.semantic import hybrid_search, load_semantic_index
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -44,7 +52,21 @@ def _build_children_map(onto) -> dict[str, set[str]]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=("lexical", "hybrid"), default="lexical")
+    args = ap.parse_args()
     onto = load_ontology(DATA_DIR / "hp.obo")
+    out_path = OUT_PATH if args.mode == "lexical" else OUT_PATH.with_name("r1_result_hybrid.json")
+    if args.mode == "hybrid":
+        sem = load_semantic_index(onto)
+        if sem is None:
+            print("semantic index unavailable: run scripts/setup_embeddings.py first")
+            return 2
+        search = lambda q: hybrid_search(onto, q, sem, k=10)  # noqa: E731
+        search("warm up")
+    else:
+        search = lambda q: search_terms(onto, q, k=10)  # noqa: E731
+    times_ms: list[float] = []
     all_hpo_norm = _build_all_hpo_strings(onto)
     children_map = _build_children_map(onto)
 
@@ -74,7 +96,9 @@ def main() -> int:
             invalid_gold.append({"row": str(i), "gold_hpo": gold_hpo})
             continue
 
-        preds = search_terms(onto, phrase, k=10)
+        t0 = time.perf_counter()
+        preds = search(phrase)
+        times_ms.append((time.perf_counter() - t0) * 1000.0)
         top3_ids = [p["id"] for p in preds[:3]]
 
         is_top1 = bool(top3_ids and top3_ids[0] == gold_hpo)
@@ -113,6 +137,8 @@ def main() -> int:
             }
             for fname, info in versions.get("files", {}).items()
         },
+        "mode": args.mode,
+        "search_p95_ms": sorted(times_ms)[int(0.95 * (len(times_ms) - 1))] if times_ms else None,
         "n_phrases": n,
         "exact_copy_count": len(exact_copies),
         "exact_copies": exact_copies,
@@ -128,11 +154,11 @@ def main() -> int:
         "missed_count": len(missed),
         "missed": missed,
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     print(
-        f"R1 eval (n={n}): exact_copies={len(exact_copies)}, invalid_gold={len(invalid_gold)}, "
+        f"R1 eval [{args.mode}] (n={n}): exact_copies={len(exact_copies)}, invalid_gold={len(invalid_gold)}, "
         f"Top-1={top1_hits}/{n} ({report['top1_acc']*100:.1f}%), "
         f"Top-3={top3_hits}/{n} ({report['top3_acc']*100:.1f}%), "
         f"Near={near_hits}/{n}, Top-3+Near={(top3_hits+near_hits)}/{n} ({report['top3_or_near_acc']*100:.1f}%)"

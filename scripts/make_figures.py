@@ -18,6 +18,12 @@ REPORTS_DIR = ROOT / "reports"
 FIG_DIR = REPORTS_DIR / "final" / "fig"
 SCREENS_DIR = ROOT / "evidence" / "screens"
 
+
+def _ms2(value: float) -> str:
+    """Round half-up to 2 decimals, matching the report text (e.g. 17.645 -> 17.65)."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
@@ -295,7 +301,7 @@ def make_latency(lat_data: dict) -> None:
     ax.set_ylabel("Latency (ms)")
     ax.set_title(
         f"R6 Re-ranking Latency Across {lat_data['n_queries']:,} Dev Queries\n"
-        f"(rank + explain + genes; p95 = {lat_data['p95_ms']:.2f} ms vs. 2,000 ms Target)"
+        f"(rank + explain + genes; p95 = {_ms2(lat_data['p95_ms'])} ms vs. 2,000 ms Target)"
     )
     ax.set_ylim(0, max(vals) * 1.28)
     ax.grid(axis="y", alpha=0.25)
@@ -305,7 +311,7 @@ def make_latency(lat_data: dict) -> None:
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             h + 0.7,
-            f"{h:.2f} ms",
+            f"{_ms2(h)} ms",
             ha="center",
             va="bottom",
             fontsize=9.0,

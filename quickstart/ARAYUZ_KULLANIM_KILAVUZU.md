@@ -112,7 +112,7 @@ ARDDS'nin sıralaması yapay zekâ dil modeli (LLM) **kullanmaz**. Ayrıca, ekra
 2. `.env` dosyasını aç, `OPENAI_API_KEY=` satırında `=` işaretinin hemen sonrasına anahtarı yapıştır ve kaydet. (Değişken adı OpenAI olsa da Gemini anahtarı buraya yazılır; uygulama Gemini'ye OpenAI uyumlu biçimde bağlanır.)
 3. `./run.sh` ile uygulamayı yeniden başlat.
 
-Anahtar yalnız bu yerel dosyada durur; sohbete, belgeye yazılmaz, kimseyle paylaşılmaz, teslim paketine girmez. Ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir; bu yüzden asistana **asla gerçek hasta bilgisi** yazma. Claude (Anthropic) gibi ücretli bir sağlayıcı kullanılacaksa ayarlar `.env.example` dosyasında; açmadan önce aylık maliyet proje sahibine sorulur.
+Anahtar yalnız bu yerel dosyada durur; sohbete, belgeye yazılmaz, kimseyle paylaşılmaz, teslim paketine girmez. Ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir; bu yüzden asistana **asla gerçek hasta bilgisi** yazma. Claude (Anthropic) gibi ücretli bir sağlayıcı kullanılacaksa ayarlar `.env.example` dosyasında; açmadan önce aylık maliyet takıma sorulur.
 
 **Açıkken ekran:** Sağda üçüncü bir sütun olarak **Klinik asistan** paneli çıkar. Başlıktaki **Asistanı gizle** / **AI asistan** düğmesiyle kapatıp açabilirsin.
 

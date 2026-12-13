@@ -25,6 +25,14 @@ Downloads `hp.obo`, `phenotype.hpoa`, and `genes_to_disease.txt` from HPO releas
 .venv/bin/python scripts/setup_data.py
 ```
 
+## Optional: Semantic HPO Search (R1)
+Adds meaning-based term search next to word matching. It runs locally (no network at runtime) with the open embedding model `nomic-embed-text-v1.5` (84 MB, Apache-2.0) through llama.cpp. Without these steps the app uses word matching only.
+
+```bash
+.venv/bin/pip install -r requirements-semantic.txt
+.venv/bin/python scripts/setup_embeddings.py   # copies/downloads the model, embeds all HPO terms once (~2 min on an M1 Pro)
+```
+
 ## Run Tests
 ```bash
 .venv/bin/python -m pytest -q
@@ -49,7 +57,7 @@ Open `http://localhost:8501` in your browser. All computation runs locally; the 
 # 1,000-query re-ranking latency benchmark (R6)
 .venv/bin/python scripts/time_rerank.py
 
-# R1 term search evaluation
+# R1 term search evaluation (lexical; add --mode hybrid for lexical + semantic)
 .venv/bin/python scripts/eval_r1.py
 ```
 *(Note: `--split test` is locked by `config/ranker.sha256` and refuses to run if `reports/test_final.json` already exists.)*
@@ -57,7 +65,7 @@ Open `http://localhost:8501` in your browser. All computation runs locally; the 
 ## Directory Structure
 ```text
 ARDDS/
-├── src/ardds/       Core Python package (ontology, annotations, search, profile, rank, explain, genes, evalset, eval_metrics)
+├── src/ardds/       Core Python package (ontology, annotations, search, semantic, profile, rank, explain, genes, evalset, eval_metrics)
 ├── app/             Local Streamlit UI (streamlit_app.py)
 ├── scripts/         Data setup, evaluation, ablation, latency, R1/R5 audits
 ├── tests/           Unit tests and Streamlit AppTests (pytest)
